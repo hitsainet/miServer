@@ -1,0 +1,85 @@
+{
+ "kind": "miserver.parity-baseline/v1",
+ "rows": [
+  {
+   "method": "DELETE",
+   "path": "/api/models/{model_id}/lease",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 30"
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{model_id}/lease",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 31"
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{model_id}/lease/renew",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 32"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 112"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches/{batch_id}/cancel",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 113"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches/{batch_id}/lease",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 114"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/chat/completions",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 115"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/completions",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 116"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/embeddings",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 117"
+  },
+  {
+   "method": "POST",
+   "path": "/v1/files",
+   "field": null,
+   "side": "ui",
+   "wave": "later",
+   "source": "sweep miServer 118"
+  }
+ ]
+}

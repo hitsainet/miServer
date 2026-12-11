@@ -1,0 +1,494 @@
+{
+ "defs": {
+  "Acknowledgement": {
+   "additionalProperties": false,
+   "properties": {
+    "at": {
+     "title": "At",
+     "type": "string"
+    },
+    "by": {
+     "title": "By",
+     "type": "string"
+    },
+    "reason": {
+     "minLength": 1,
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "required": [
+    "reason",
+    "at",
+    "by"
+   ],
+   "title": "Acknowledgement",
+   "type": "object"
+  },
+  "Clamp": {
+   "additionalProperties": false,
+   "properties": {
+    "clamp_basis": {
+     "const": "authored_value",
+     "title": "Clamp Basis",
+     "type": "string"
+    },
+    "values": {
+     "items": {
+      "$ref": "#/$defs/ClampValue"
+     },
+     "minItems": 1,
+     "title": "Values",
+     "type": "array"
+    }
+   },
+   "required": [
+    "clamp_basis",
+    "values"
+   ],
+   "title": "Clamp",
+   "type": "object"
+  },
+  "ClampValue": {
+   "additionalProperties": false,
+   "properties": {
+    "layer": {
+     "title": "Layer",
+     "type": "integer"
+    },
+    "token": {
+     "title": "Token",
+     "type": "string"
+    },
+    "value": {
+     "title": "Value",
+     "type": "number"
+    }
+   },
+   "required": [
+    "token",
+    "layer",
+    "value"
+   ],
+   "title": "ClampValue",
+   "type": "object"
+  },
+  "Direction": {
+   "additionalProperties": false,
+   "properties": {
+    "direction_basis": {
+     "enum": [
+      "unembedding_row_mean_unit",
+      "jacobian_pullback"
+     ],
+     "title": "Direction Basis",
+     "type": "string"
+    },
+    "layers": {
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 1,
+     "title": "Layers",
+     "type": "array"
+    },
+    "positions": {
+     "default": "all",
+     "enum": [
+      "all",
+      "prompt",
+      "generated"
+     ],
+     "title": "Positions",
+     "type": "string"
+    },
+    "role": {
+     "enum": [
+      "direction",
+      "partner",
+      "target"
+     ],
+     "title": "Role",
+     "type": "string"
+    },
+    "token": {
+     "title": "Token",
+     "type": "string"
+    },
+    "token_ids": {
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 1,
+     "title": "Token Ids",
+     "type": "array"
+    },
+    "vectors": {
+     "items": {
+      "$ref": "#/$defs/Vector"
+     },
+     "minItems": 1,
+     "title": "Vectors",
+     "type": "array"
+    }
+   },
+   "required": [
+    "role",
+    "token",
+    "token_ids",
+    "direction_basis",
+    "layers",
+    "vectors"
+   ],
+   "title": "Direction",
+   "type": "object"
+  },
+  "DirectionTolerance": {
+   "additionalProperties": false,
+   "description": "How close a consumer's recomputed direction must be to the carried one (miServer PD-048-4).",
+   "properties": {
+    "dtype": {
+     "const": "float32",
+     "default": "float32",
+     "title": "Dtype",
+     "type": "string"
+    },
+    "metric": {
+     "const": "cosine",
+     "default": "cosine",
+     "title": "Metric",
+     "type": "string"
+    },
+    "min": {
+     "default": 0.9999,
+     "exclusiveMinimum": 0,
+     "maximum": 1,
+     "title": "Min",
+     "type": "number"
+    }
+   },
+   "title": "DirectionTolerance",
+   "type": "object"
+  },
+  "Evidence": {
+   "additionalProperties": false,
+   "properties": {
+    "control": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/EvidenceControl"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null
+    },
+    "evidence_rung": {
+     "minimum": 0,
+     "title": "Evidence Rung",
+     "type": "integer"
+    },
+    "excess_top1_over_control": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Excess Top1 Over Control"
+    },
+    "excess_top5_over_control": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Excess Top5 Over Control"
+    },
+    "measured_positions": {
+     "anyOf": [
+      {
+       "const": "last-per-prompt",
+       "type": "string"
+      },
+      {
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      }
+     ],
+     "title": "Measured Positions"
+    },
+    "n_trials": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "N Trials"
+    },
+    "record_key": {
+     "title": "Record Key",
+     "type": "string"
+    },
+    "separated_from_control": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Separated From Control"
+    }
+   },
+   "required": [
+    "record_key",
+    "evidence_rung",
+    "separated_from_control",
+    "measured_positions"
+   ],
+   "title": "Evidence",
+   "type": "object"
+  },
+  "EvidenceControl": {
+   "additionalProperties": false,
+   "properties": {
+    "construction": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Construction"
+    },
+    "k": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "K"
+    },
+    "seed": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Seed"
+    }
+   },
+   "title": "EvidenceControl",
+   "type": "object"
+  },
+  "InterventionProfile": {
+   "additionalProperties": false,
+   "properties": {
+    "acknowledged_unvalidated": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Acknowledgement"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "clamp": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/Clamp"
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "direction_tolerance": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/DirectionTolerance"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "required (rule R5)"
+    },
+    "directions": {
+     "items": {
+      "$ref": "#/$defs/Direction"
+     },
+     "minItems": 1,
+     "title": "Directions",
+     "type": "array"
+    },
+    "evidence": {
+     "$ref": "#/$defs/Evidence"
+    },
+    "gate": {
+     "$ref": "#/$defs/GateBlock"
+    },
+    "kind": {
+     "const": "miworkbench.jlens-intervention-profile/v1",
+     "title": "Kind",
+     "type": "string"
+    },
+    "layers": {
+     "items": {
+      "type": "integer"
+     },
+     "minItems": 1,
+     "title": "Layers",
+     "type": "array"
+    },
+    "lens": {
+     "$ref": "#/$defs/LensRef"
+    },
+    "primitive": {
+     "enum": [
+      "additive",
+      "projective_ablation",
+      "coordinate_swap",
+      "clamp"
+     ],
+     "title": "Primitive",
+     "type": "string"
+    },
+    "profile_id": {
+     "title": "Profile Id",
+     "type": "string"
+    },
+    "strength": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Strength"
+    }
+   },
+   "required": [
+    "kind",
+    "profile_id",
+    "lens",
+    "primitive",
+    "layers",
+    "strength",
+    "clamp",
+    "direction_tolerance",
+    "directions",
+    "evidence",
+    "acknowledged_unvalidated",
+    "gate"
+   ],
+   "title": "InterventionProfile",
+   "type": "object"
+  },
+  "LensRef": {
+   "additionalProperties": false,
+   "description": "The lens a scoring block or profile was computed through: the LOCAL digest and the SHIPPED one.",
+   "properties": {
+    "lens_sha256": {
+     "description": "miWorkbench's local file digest",
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Lens Sha256",
+     "type": "string"
+    },
+    "shipped_lens_sha256": {
+     "description": "the digest of the bytes miServer mounts",
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Shipped Lens Sha256",
+     "type": "string"
+    },
+    "slug": {
+     "minLength": 1,
+     "title": "Slug",
+     "type": "string"
+    }
+   },
+   "required": [
+    "slug",
+    "lens_sha256",
+    "shipped_lens_sha256"
+   ],
+   "title": "LensRef",
+   "type": "object"
+  },
+  "Vector": {
+   "additionalProperties": false,
+   "description": "A float32 vector as bytes: little-endian, row-major, base64; `sha256` over the raw bytes (PD-051-11).",
+   "properties": {
+    "byteorder": {
+     "const": "little",
+     "title": "Byteorder",
+     "type": "string"
+    },
+    "data_b64": {
+     "title": "Data B64",
+     "type": "string"
+    },
+    "dtype": {
+     "const": "float32",
+     "title": "Dtype",
+     "type": "string"
+    },
+    "sha256": {
+     "pattern": "^[0-9a-f]{64}$",
+     "title": "Sha256",
+     "type": "string"
+    },
+    "shape": {
+     "items": {
+      "type": "integer"
+     },
+     "maxItems": 1,
+     "minItems": 1,
+     "title": "Shape",
+     "type": "array"
+    }
+   },
+   "required": [
+    "dtype",
+    "byteorder",
+    "shape",
+    "data_b64",
+    "sha256"
+   ],
+   "title": "Vector",
+   "type": "object"
+  }
+ },
+ "source": "miWorkbench 051 A1 draft d95cb26d6 (unpushed), docs/schemas/miworkbench-jlens-handoff-v1.json $defs",
+ "staged": true
+}

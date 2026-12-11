@@ -1,0 +1,3636 @@
+{
+ "kind": "miserver.ui-call-index/v1",
+ "entry": "src/main.tsx",
+ "wrappers": [
+  "src/services/api.ts#request",
+  "src/services/api.ts#requestJson",
+  "src/services/api.ts#requestPage"
+ ],
+ "socket_wrappers": [
+  "src/services/socket.ts#SocketClient.emit"
+ ],
+ "counts": {
+  "entries": 194,
+  "unmounted": 11,
+  "unresolved": 0,
+  "external": 0,
+  "sockets": 3,
+  "modules": 196,
+  "reached_containers": 2175
+ },
+ "entries": [
+  {
+   "method": "GET",
+   "path": "/api/approvals",
+   "site": "src/services/api.ts:1638",
+   "container": "src/services/api.ts#approvalsApi.waiting",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/services/socket.ts#SocketClient.connect",
+    "src/services/socket.ts#SocketClient.setupEventHandlers",
+    "src/stores/approvalsStore.ts#useApprovalsStore.refresh",
+    "src/services/api.ts#approvalsApi.waiting"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/approvals",
+   "site": "src/services/api.ts:1641",
+   "container": "src/services/api.ts#approvalsApi.history",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/services/socket.ts#SocketClient.connect",
+    "src/services/socket.ts#SocketClient.setupEventHandlers",
+    "src/stores/approvalsStore.ts#useApprovalsStore.refresh",
+    "src/services/api.ts#approvalsApi.history"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/approvals/{}/approve",
+   "site": "src/services/api.ts:1644",
+   "container": "src/services/api.ts#approvalsApi.approve",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ApprovalsPage.tsx#ApprovalsPage",
+    "src/components/approvals/ApprovalCard.tsx#ApprovalCard",
+    "src/components/approvals/ApprovalCard.tsx#ApprovalCard.approve",
+    "src/stores/approvalsStore.ts#useApprovalsStore.approve",
+    "src/services/api.ts#approvalsApi.approve"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/approvals/{}/reject",
+   "site": "src/services/api.ts:1657",
+   "container": "src/services/api.ts#approvalsApi.reject",
+   "body_keys": [
+    "reason"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ApprovalsPage.tsx#ApprovalsPage",
+    "src/components/approvals/ApprovalCard.tsx#ApprovalCard",
+    "src/components/approvals/ApprovalCard.tsx#ApprovalCard.reject",
+    "src/stores/approvalsStore.ts#useApprovalsStore.reject",
+    "src/services/api.ts#approvalsApi.reject"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/approvals/approve-batch",
+   "site": "src/services/api.ts:1651",
+   "container": "src/services/api.ts#approvalsApi.approveBatch",
+   "body_keys": [
+    "approval_ids",
+    "kind"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ApprovalsPage.tsx#ApprovalsPage",
+    "src/components/approvals/ApproveAllBatch.tsx#ApproveAllButtons",
+    "src/components/approvals/ApproveAllBatch.tsx#ApproveAllBatch",
+    "src/components/approvals/ApproveAllBatch.tsx#ApproveAllBatch.approveBatch",
+    "src/stores/approvalsStore.ts#useApprovalsStore.approveBatch",
+    "src/services/api.ts#approvalsApi.approveBatch"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuit-sensing/{}/disable",
+   "site": "src/services/api.ts:1579",
+   "container": "src/services/api.ts#circuitSensingApi.setEnabled",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/CircuitCard.tsx#CircuitCard",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle.{ setEnabled, isToggling }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensingToggle.setEnabled",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensingToggle.toggleMutation",
+    "src/services/api.ts#circuitSensingApi.setEnabled"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuit-sensing/{}/enable",
+   "site": "src/services/api.ts:1579",
+   "container": "src/services/api.ts#circuitSensingApi.setEnabled",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/CircuitCard.tsx#CircuitCard",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle.{ setEnabled, isToggling }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensingToggle.setEnabled",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensingToggle.toggleMutation",
+    "src/services/api.ts#circuitSensingApi.setEnabled"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/circuit-sensing/events",
+   "site": "src/services/api.ts:1572",
+   "container": "src/services/api.ts#circuitSensingApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.clearEvents",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.clearMutation",
+    "src/services/api.ts#circuitSensingApi.clearEvents"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/circuit-sensing/events",
+   "site": "src/services/api.ts:1572",
+   "container": "src/services/api.ts#circuitSensingApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.clearEvents",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.clearMutation",
+    "src/services/api.ts#circuitSensingApi.clearEvents"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuit-sensing/events",
+   "site": "src/services/api.ts:1560",
+   "container": "src/services/api.ts#circuitSensingApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.events",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.eventsQuery",
+    "src/services/api.ts#circuitSensingApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuit-sensing/events",
+   "site": "src/services/api.ts:1560",
+   "container": "src/services/api.ts#circuitSensingApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents }",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.events",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensing.eventsQuery",
+    "src/services/api.ts#circuitSensingApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuit-sensing/events/{}",
+   "site": "src/services/api.ts:1567",
+   "container": "src/services/api.ts#circuitSensingApi.eventDetail",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/sensing/EdgeSensingPanel.tsx#EdgeSensingPanel",
+    "src/components/circuits/sensing/EdgeSensingEventDetail.tsx#EdgeSensingEventDetail",
+    "src/components/circuits/sensing/EdgeSensingEventDetail.tsx#EdgeSensingEventDetail.detailQuery",
+    "src/hooks/useCircuitSensing.ts#useCircuitSensingEventDetail",
+    "src/services/api.ts#circuitSensingApi.eventDetail"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuit-sensing/status",
+   "site": "src/services/api.ts:1545",
+   "container": "src/services/api.ts#circuitSensingApi.status",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/components/circuits/CircuitCard.tsx#CircuitCard",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle.enabled",
+    "src/components/circuits/sensing/EdgeSensingToggle.tsx#EdgeSensingToggle.statusQuery",
+    "src/services/api.ts#circuitSensingApi.status"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuits",
+   "site": "src/services/circuits.ts:31",
+   "container": "src/services/circuits.ts#circuitApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.circuits",
+    "src/hooks/useCircuits.ts#useCircuits.circuitsQuery",
+    "src/services/circuits.ts#circuitApi.list"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuits",
+   "site": "src/services/circuits.ts:31",
+   "container": "src/services/circuits.ts#circuitApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.circuits",
+    "src/hooks/useCircuits.ts#useCircuits.circuitsQuery",
+    "src/services/circuits.ts#circuitApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/circuits/{}",
+   "site": "src/services/circuits.ts:97",
+   "container": "src/services/circuits.ts#circuitApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.deleteCircuit",
+    "src/hooks/useCircuits.ts#useCircuits.deleteMutation",
+    "src/services/circuits.ts#circuitApi.remove"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/{}/activate",
+   "site": "src/services/circuits.ts:65",
+   "container": "src/services/circuits.ts#circuitApi.activate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.activateCircuitQuiet",
+    "src/hooks/useCircuits.ts#useCircuits.activateMutation",
+    "src/services/circuits.ts#circuitApi.activate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/{}/activate",
+   "site": "src/services/circuits.ts:65",
+   "container": "src/services/circuits.ts#circuitApi.activate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.activateCircuitQuiet",
+    "src/hooks/useCircuits.ts#useCircuits.activateMutation",
+    "src/services/circuits.ts#circuitApi.activate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/{}/deactivate",
+   "site": "src/services/circuits.ts:76",
+   "container": "src/services/circuits.ts#circuitApi.deactivate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.deactivateCircuit",
+    "src/hooks/useCircuits.ts#useCircuits.deactivateMutation",
+    "src/services/circuits.ts#circuitApi.deactivate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuits/{}/export",
+   "site": "src/services/circuits.ts:103",
+   "container": "src/services/circuits.ts#circuitApi.export",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.exportCircuit",
+    "src/services/circuits.ts#circuitApi.export"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/circuits/active/intensity",
+   "site": "src/services/circuits.ts:82",
+   "container": "src/services/circuits.ts#circuitApi.setActiveIntensity",
+   "body_keys": [
+    "intensity",
+    "reapply"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.setIntensity",
+    "src/hooks/useCircuits.ts#useCircuits.intensityMutation",
+    "src/services/circuits.ts#circuitApi.setActiveIntensity"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/circuits/claims",
+   "site": "src/services/circuits.ts:72",
+   "container": "src/services/circuits.ts#circuitApi.claims",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{ data: claims = [] }",
+    "src/services/circuits.ts#circuitApi.claims"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/claims/release",
+   "site": "src/services/circuits.ts:91",
+   "container": "src/services/circuits.ts#circuitApi.releaseClaims",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.releaseClaims",
+    "src/hooks/useCircuits.ts#useCircuits.releaseClaimsMutation",
+    "src/services/circuits.ts#circuitApi.releaseClaims"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/import",
+   "site": "src/services/circuits.ts:42",
+   "container": "src/services/circuits.ts#circuitApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.importCircuit",
+    "src/hooks/useCircuits.ts#useCircuits.importMutation",
+    "src/services/circuits.ts#circuitApi.import"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/circuits/import",
+   "site": "src/services/circuits.ts:42",
+   "container": "src/services/circuits.ts#circuitApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/CircuitsPage.tsx#CircuitsPage",
+    "src/pages/CircuitsPage.tsx#CircuitsPage.{\n    circuits,\n    isLoading,\n    importCircuit,\n    isImporting,\n    activateCircuitQuiet,\n    isActivating,\n    deactivateCircuit,\n    isDeactivating,\n    deleteCircuit,\n    exportCircuit,\n    setIntensity,\n    isSettingIntensity,\n    releaseClaims,\n  }",
+    "src/hooks/useCircuits.ts#useCircuits.importCircuit",
+    "src/hooks/useCircuits.ts#useCircuits.importMutation",
+    "src/services/circuits.ts#circuitApi.import"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/clusters",
+   "site": "src/services/api.ts:1146",
+   "container": "src/services/api.ts#clusterApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.activeCluster",
+    "src/pages/SteeringPage.tsx#SteeringPage.{ data: clustersData }",
+    "src/services/api.ts#clusterApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/clusters/{}",
+   "site": "src/services/api.ts:1197",
+   "container": "src/services/api.ts#clusterApi.delete",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.deleteCluster",
+    "src/hooks/useClusters.ts#useClusters.deleteMutation",
+    "src/services/api.ts#clusterApi.delete"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/clusters/{}/activate",
+   "site": "src/services/api.ts:1186",
+   "container": "src/services/api.ts#clusterApi.activate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.activateCluster",
+    "src/hooks/useClusters.ts#useClusters.activateMutation",
+    "src/services/api.ts#clusterApi.activate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/clusters/{}/deactivate",
+   "site": "src/services/api.ts:1193",
+   "container": "src/services/api.ts#clusterApi.deactivate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.deactivateCluster",
+    "src/hooks/useClusters.ts#useClusters.deactivateMutation",
+    "src/services/api.ts#clusterApi.deactivate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/clusters/{}/export",
+   "site": "src/services/api.ts:1213",
+   "container": "src/services/api.ts#clusterApi.export",
+   "via": "fetch",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.exportCluster",
+    "src/hooks/useClusters.ts#useClusters.exportCluster",
+    "src/services/api.ts#clusterApi.export"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/clusters/{}/intensity",
+   "site": "src/services/api.ts:1203",
+   "container": "src/services/api.ts#clusterApi.setIntensity",
+   "body_keys": [
+    "intensity",
+    "reapply"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.setIntensity",
+    "src/hooks/useClusters.ts#useClusters.intensityMutation",
+    "src/services/api.ts#clusterApi.setIntensity"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/clusters/hub/{}/definitions",
+   "site": "src/services/api.ts:1175",
+   "container": "src/services/api.ts#clusterApi.hubDefinitions",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog.openRepo",
+    "src/services/api.ts#clusterApi.hubDefinitions"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/clusters/hub/import",
+   "site": "src/services/api.ts:1179",
+   "container": "src/services/api.ts#clusterApi.hubImport",
+   "body_keys": [
+    "activate",
+    "filename",
+    "repo_id",
+    "revision"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.hubImport",
+    "src/hooks/useClusters.ts#useClusters.hubImportMutation",
+    "src/services/api.ts#clusterApi.hubImport"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/clusters/hub/search",
+   "site": "src/services/api.ts:1170",
+   "container": "src/services/api.ts#clusterApi.hubSearch",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog.runSearch",
+    "src/services/api.ts#clusterApi.hubSearch"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/clusters/hub/search",
+   "site": "src/services/api.ts:1170",
+   "container": "src/services/api.ts#clusterApi.hubSearch",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog",
+    "src/components/clusters/ClusterImportDialog.tsx#ClusterImportDialog.runSearch",
+    "src/services/api.ts#clusterApi.hubSearch"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/clusters/import",
+   "site": "src/services/api.ts:1157",
+   "container": "src/services/api.ts#clusterApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.importClusters",
+    "src/hooks/useClusters.ts#useClusters.importMutation",
+    "src/services/api.ts#clusterApi.import"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/clusters/import",
+   "site": "src/services/api.ts:1157",
+   "container": "src/services/api.ts#clusterApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{\n    clusters,\n    isLoading,\n    importClusters,\n    isImporting,\n    hubImport,\n    activateCluster,\n    isActivating,\n    deactivateCluster,\n    isDeactivating,\n    deleteCluster,\n    isDeleting,\n    setIntensity,\n    exportCluster,\n    updateCluster,\n    isUpdating,\n  }",
+    "src/hooks/useClusters.ts#useClusters.importClusters",
+    "src/hooks/useClusters.ts#useClusters.importMutation",
+    "src/services/api.ts#clusterApi.import"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/environment",
+   "site": "src/services/api.ts:1615",
+   "container": "src/services/api.ts#environmentApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/pages/SettingsPage.tsx#SettingsPage.environment",
+    "src/hooks/useEnvironmentSettings.ts#useEnvironmentSettings",
+    "src/hooks/useEnvironmentSettings.ts#read",
+    "src/services/api.ts#environmentApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/environment/{}",
+   "site": "src/services/api.ts:1624",
+   "container": "src/services/api.ts#environmentApi.reset",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/EnvironmentSettings.tsx#EnvironmentSettings",
+    "src/components/settings/EnvironmentSettings.tsx#RuntimeRow",
+    "src/services/api.ts#environmentApi.reset"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/environment/{}",
+   "site": "src/services/api.ts:1624",
+   "container": "src/services/api.ts#environmentApi.reset",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/EnvironmentSettings.tsx#EnvironmentSettings",
+    "src/components/settings/EnvironmentSettings.tsx#RuntimeRow",
+    "src/services/api.ts#environmentApi.reset"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/environment/{}",
+   "site": "src/services/api.ts:1618",
+   "container": "src/services/api.ts#environmentApi.set",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/EnvironmentSettings.tsx#EnvironmentSettings",
+    "src/components/settings/EnvironmentSettings.tsx#RuntimeRow",
+    "src/components/settings/EnvironmentSettings.tsx#RuntimeRow.save",
+    "src/services/api.ts#environmentApi.set"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/environment/history",
+   "site": "src/services/api.ts:1629",
+   "container": "src/services/api.ts#environmentApi.history",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/pages/SettingsPage.tsx#SettingsPage.environment",
+    "src/hooks/useEnvironmentSettings.ts#useEnvironmentSettings",
+    "src/hooks/useEnvironmentSettings.ts#read",
+    "src/services/api.ts#environmentApi.history"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/health/circuits",
+   "site": "src/services/api.ts:1054",
+   "container": "src/services/api.ts#breakerApi.list",
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BreakerRow.tsx#BreakerRow",
+    "src/components/dashboard/BreakerRow.tsx#BreakerRow.{ data: breakers = [], error }",
+    "src/services/api.ts#breakerApi.list"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/health/circuits/{}/reset",
+   "site": "src/services/api.ts:1056",
+   "container": "src/services/api.ts#breakerApi.reset",
+   "body_keys": [],
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BreakerRow.tsx#BreakerRow",
+    "src/components/dashboard/BreakerRow.tsx#BreakerRow.reset",
+    "src/services/api.ts#breakerApi.reset"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/health/detailed",
+   "site": "src/hooks/useLegacyHost.ts:31",
+   "container": "src/hooks/useLegacyHost.ts#readLegacyNamesMeta.response",
+   "via": "fetch",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/components/layout/Layout.tsx#Layout",
+    "src/components/layout/LegacyAddressNotice.tsx#LegacyAddressNotice",
+    "src/components/layout/LegacyAddressNotice.tsx#LegacyAddressNotice.{ hosts, retireOn, newHostFor }",
+    "src/hooks/useLegacyHost.ts#useLegacyHost.hosts",
+    "src/hooks/useLegacyHost.ts#useLegacyHost.meta",
+    "src/hooks/useLegacyHost.ts#useLegacyHost.query",
+    "src/hooks/useLegacyHost.ts#readLegacyNamesMeta",
+    "src/hooks/useLegacyHost.ts#readLegacyNamesMeta.response"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/health/detailed",
+   "site": "src/hooks/useTelemetryHealth.ts:18",
+   "container": "src/hooks/useTelemetryHealth.ts#readTelemetryHealth.response",
+   "via": "fetch",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/TelemetryCard.tsx#TelemetryCard",
+    "src/hooks/useTelemetryHealth.ts#useTelemetryHealth.isLoading",
+    "src/hooks/useTelemetryHealth.ts#useTelemetryHealth.query",
+    "src/hooks/useTelemetryHealth.ts#readTelemetryHealth",
+    "src/hooks/useTelemetryHealth.ts#readTelemetryHealth.response"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/health/version",
+   "site": "src/pages/SettingsPage.tsx:25",
+   "container": "src/pages/SettingsPage.tsx#SettingsPage",
+   "via": "fetch",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/lenses",
+   "site": "src/services/jlens.ts:44",
+   "container": "src/services/jlens.ts#jlensApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.lenses",
+    "src/hooks/useJLens.ts#useJLens.lensesQuery",
+    "src/services/jlens.ts#jlensApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/lenses/{}",
+   "site": "src/services/jlens.ts:65",
+   "container": "src/services/jlens.ts#jlensApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.deleteLens",
+    "src/hooks/useJLens.ts#useJLens.deleteMutation",
+    "src/services/jlens.ts#jlensApi.remove"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/lenses/{}/mount",
+   "site": "src/services/jlens.ts:55",
+   "container": "src/services/jlens.ts#jlensApi.mount",
+   "body_keys": [
+    "place_all"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.mountLens",
+    "src/hooks/useJLens.ts#useJLens.mountMutation",
+    "src/services/jlens.ts#jlensApi.mount"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/lenses/{}/override",
+   "site": "src/services/jlens.ts:69",
+   "container": "src/services/jlens.ts#jlensApi.grantOverride",
+   "body_keys": [
+    "reason",
+    "use_class"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.grantOverride",
+    "src/hooks/useJLens.ts#useJLens.grantMutation",
+    "src/services/jlens.ts#jlensApi.grantOverride"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/lenses/{}/override/{}",
+   "site": "src/services/jlens.ts:76",
+   "container": "src/services/jlens.ts#jlensApi.revokeOverride",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.revokeOverride",
+    "src/hooks/useJLens.ts#useJLens.revokeMutation",
+    "src/services/jlens.ts#jlensApi.revokeOverride"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/lenses/{}/unmount",
+   "site": "src/services/jlens.ts:62",
+   "container": "src/services/jlens.ts#jlensApi.unmount",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.unmountLens",
+    "src/hooks/useJLens.ts#useJLens.unmountMutation",
+    "src/services/jlens.ts#jlensApi.unmount"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/lenses/import",
+   "site": "src/services/jlens.ts:51",
+   "container": "src/services/jlens.ts#jlensApi.importLens",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.importLens",
+    "src/hooks/useJLens.ts#useJLens.importMutation",
+    "src/services/jlens.ts#jlensApi.importLens"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/profiles",
+   "site": "src/services/jlens.ts:141",
+   "container": "src/services/jlens.ts#jlensProfilesApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.profiles",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.listQuery",
+    "src/services/jlens.ts#jlensProfilesApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/profiles/{}",
+   "site": "src/services/jlens.ts:162",
+   "container": "src/services/jlens.ts#jlensProfilesApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.deleteProfile",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.deleteMutation",
+    "src/services/jlens.ts#jlensProfilesApi.remove"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/profiles/{}",
+   "site": "src/services/jlens.ts:144",
+   "container": "src/services/jlens.ts#jlensProfilesApi.get",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.getProfile",
+    "src/services/jlens.ts#jlensProfilesApi.get"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/profiles/{}/activate",
+   "site": "src/services/jlens.ts:152",
+   "container": "src/services/jlens.ts#jlensProfilesApi.activate",
+   "body_keys": [
+    "acknowledge_layer_budget",
+    "reason"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.activateProfile",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.activateMutation",
+    "src/services/jlens.ts#jlensProfilesApi.activate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/profiles/{}/deactivate",
+   "site": "src/services/jlens.ts:159",
+   "container": "src/services/jlens.ts#jlensProfilesApi.deactivate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.deactivateProfile",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.deactivateMutation",
+    "src/services/jlens.ts#jlensProfilesApi.deactivate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/profiles/import",
+   "site": "src/services/jlens.ts:148",
+   "container": "src/services/jlens.ts#jlensProfilesApi.importProfile",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.importProfile",
+    "src/hooks/useJLensProfiles.ts#useJLensProfiles.importMutation",
+    "src/services/jlens.ts#jlensProfilesApi.importProfile"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/readout",
+   "site": "src/services/jlens.ts:82",
+   "container": "src/services/jlens.ts#jlensApi.readout",
+   "body_keys": [
+    "add_special_tokens",
+    "layers",
+    "lens_id",
+    "text",
+    "token_ids",
+    "top_n",
+    "types"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.readout",
+    "src/hooks/useJLens.ts#useJLens.readoutMutation",
+    "src/services/jlens.ts#jlensApi.readout"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/status",
+   "site": "src/services/jlens.ts:47",
+   "container": "src/services/jlens.ts#jlensApi.status",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/pages/JLensPage.tsx#JLensPage.{\n    lenses,\n    isLoading,\n    status,\n    importLens,\n    isImporting,\n    mountLens,\n    isMounting,\n    unmountLens,\n    isUnmounting,\n    deleteLens,\n    isDeleting,\n    grantOverride,\n    isGranting,\n    revokeOverride,\n    isRevoking,\n    readout,\n    isReading,\n  }",
+    "src/hooks/useJLens.ts#useJLens.status",
+    "src/hooks/useJLens.ts#useJLens.statusQuery",
+    "src/services/jlens.ts#jlensApi.status"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/watch-events",
+   "site": "src/services/jlens.ts:128",
+   "container": "src/services/jlens.ts#jlensApi.clearWatchEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.clearWatchEvents",
+    "src/hooks/useWatchlists.ts#useWatchlists.clearMutation",
+    "src/services/jlens.ts#jlensApi.clearWatchEvents"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/watch-events",
+   "site": "src/services/jlens.ts:128",
+   "container": "src/services/jlens.ts#jlensApi.clearWatchEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.clearWatchEvents",
+    "src/hooks/useWatchlists.ts#useWatchlists.clearMutation",
+    "src/services/jlens.ts#jlensApi.clearWatchEvents"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/watch-events",
+   "site": "src/services/jlens.ts:120",
+   "container": "src/services/jlens.ts#jlensApi.watchEvents",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.events",
+    "src/hooks/useWatchlists.ts#useWatchlists.eventsQuery",
+    "src/services/jlens.ts#jlensApi.watchEvents"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/watchlists",
+   "site": "src/services/jlens.ts:90",
+   "container": "src/services/jlens.ts#jlensApi.listWatchlists",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.watchlists",
+    "src/hooks/useWatchlists.ts#useWatchlists.listQuery",
+    "src/services/jlens.ts#jlensApi.listWatchlists"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/jlens/watchlists/{}",
+   "site": "src/services/jlens.ts:113",
+   "container": "src/services/jlens.ts#jlensApi.deleteWatchlist",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.deleteWatchlist",
+    "src/hooks/useWatchlists.ts#useWatchlists.deleteMutation",
+    "src/services/jlens.ts#jlensApi.deleteWatchlist"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/watchlists/{}",
+   "site": "src/services/jlens.ts:94",
+   "container": "src/services/jlens.ts#jlensApi.getWatchlist",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.detail",
+    "src/hooks/useWatchlists.ts#useWatchlists.detailQuery",
+    "src/services/jlens.ts#jlensApi.getWatchlist"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/watchlists/{}/arm",
+   "site": "src/services/jlens.ts:105",
+   "container": "src/services/jlens.ts#jlensApi.armWatchlist",
+   "body_keys": [
+    "acknowledge_ungated",
+    "reason",
+    "windows"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.armWatchlist",
+    "src/hooks/useWatchlists.ts#useWatchlists.armMutation",
+    "src/services/jlens.ts#jlensApi.armWatchlist"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/watchlists/{}/disarm",
+   "site": "src/services/jlens.ts:109",
+   "container": "src/services/jlens.ts#jlensApi.disarmWatchlist",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.disarmWatchlist",
+    "src/hooks/useWatchlists.ts#useWatchlists.disarmMutation",
+    "src/services/jlens.ts#jlensApi.disarmWatchlist"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/watchlists/import",
+   "site": "src/services/jlens.ts:98",
+   "container": "src/services/jlens.ts#jlensApi.importWatchlist",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.importWatchlist",
+    "src/hooks/useWatchlists.ts#useWatchlists.importMutation",
+    "src/services/jlens.ts#jlensApi.importWatchlist"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/jlens/watchlists/import",
+   "site": "src/services/jlens.ts:98",
+   "container": "src/services/jlens.ts#jlensApi.importWatchlist",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/JLensPage.tsx#JLensPage",
+    "src/hooks/useWatchlists.ts#useWatchlists.importWatchlist",
+    "src/hooks/useWatchlists.ts#useWatchlists.importMutation",
+    "src/services/jlens.ts#jlensApi.importWatchlist"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/models",
+   "site": "src/services/api.ts:324",
+   "container": "src/services/api.ts#modelApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.models",
+    "src/hooks/useModels.ts#useModels.modelsQuery",
+    "src/services/api.ts#modelApi.list"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models",
+   "site": "src/services/api.ts:358",
+   "container": "src/services/api.ts#modelApi.download",
+   "body_keys": [
+    "gguf_files",
+    "gguf_label",
+    "hf_token",
+    "local_path",
+    "quantization",
+    "repo_id",
+    "revision",
+    "source",
+    "trust_remote_code"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.downloadModel",
+    "src/hooks/useModels.ts#useModels.downloadMutation",
+    "src/services/api.ts#modelApi.download"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/models/{}",
+   "site": "src/services/api.ts:426",
+   "container": "src/services/api.ts#modelApi.delete",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.delete",
+    "src/hooks/useModels.ts#useModels.deleteMutation",
+    "src/services/api.ts#modelApi.delete"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/cancel",
+   "site": "src/services/api.ts:436",
+   "container": "src/services/api.ts#modelApi.cancelDownload",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.cancel",
+    "src/hooks/useModels.ts#useModels.cancelMutation",
+    "src/services/api.ts#modelApi.cancelDownload"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/models/{}/context-ceiling",
+   "site": "src/services/api.ts:404",
+   "container": "src/services/api.ts#modelApi.setContextCeiling",
+   "body_keys": [
+    "context_ceiling"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/components/models/ModelDetailsModal.tsx#ModelDetailsModal",
+    "src/components/models/ContextCeilingPanel.tsx#ContextCeilingPanel",
+    "src/components/models/ContextCeilingPanel.tsx#ContextCeilingPanel.save",
+    "src/services/api.ts#modelApi.setContextCeiling"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/load",
+   "site": "src/services/api.ts:390",
+   "container": "src/services/api.ts#modelApi.load",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.load",
+    "src/hooks/useModels.ts#useModels.loadMutation",
+    "src/services/api.ts#modelApi.load"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/lock",
+   "site": "src/services/api.ts:446",
+   "container": "src/services/api.ts#modelApi.lock",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.lockModel",
+    "src/hooks/useModels.ts#useModels.lockMutation",
+    "src/services/api.ts#modelApi.lock"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/models/{}/probe-capacity",
+   "site": "src/services/api.ts:334",
+   "container": "src/services/api.ts#modelApi.probeCapacity",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/components/models/ModelDetailsModal.tsx#ModelDetailsModal",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel.query",
+    "src/services/api.ts#modelApi.probeCapacity"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/probe-capacity/measure",
+   "site": "src/services/api.ts:349",
+   "container": "src/services/api.ts#modelApi.measureProbeCapacity",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/components/models/ModelDetailsModal.tsx#ModelDetailsModal",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel.measure",
+    "src/services/api.ts#modelApi.measureProbeCapacity"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/models/{}/probe-limits",
+   "site": "src/services/api.ts:342",
+   "container": "src/services/api.ts#modelApi.setProbeLimits",
+   "body_keys": [
+    "decode_budget",
+    "max_armed",
+    "max_behaviours",
+    "prefill_budget",
+    "reason",
+    "recommendation_digest",
+    "set_by",
+    "source"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/components/models/ModelDetailsModal.tsx#ModelDetailsModal",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel.approve",
+    "src/services/api.ts#modelApi.setProbeLimits"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/models/{}/probe-limits/recommendation",
+   "site": "src/services/api.ts:338",
+   "container": "src/services/api.ts#modelApi.probeLimitRecommendation",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/components/models/ModelDetailsModal.tsx#ModelDetailsModal",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel",
+    "src/components/models/ProbeCapacityPanel.tsx#ProbeCapacityPanel.recQuery",
+    "src/services/api.ts#modelApi.probeLimitRecommendation"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/unload",
+   "site": "src/services/api.ts:415",
+   "container": "src/services/api.ts#modelApi.unload",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.unloadModel",
+    "src/hooks/useModels.ts#useModels.unloadMutation",
+    "src/services/api.ts#modelApi.unload"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/{}/unlock",
+   "site": "src/services/api.ts:456",
+   "container": "src/services/api.ts#modelApi.unlock",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.{\n    models,\n    isLoading,\n    downloadModel,\n    isDownloading,\n    load,\n    isLoadingModel,\n    unloadModel,\n    isUnloading,\n    delete: deleteModel,\n    isDeleting,\n    previewModel,\n    isPreviewingModel,\n    previewData,\n    clearPreview,\n    lockModel,\n    unlockModel,\n    isLocking,\n    isUnlockingModel,\n    cancel: cancelDownload,\n  }",
+    "src/hooks/useModels.ts#useModels.unlockModel",
+    "src/hooks/useModels.ts#useModels.unlockMutation",
+    "src/services/api.ts#modelApi.unlock"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/models/preview",
+   "site": "src/services/api.ts:370",
+   "container": "src/services/api.ts#modelApi.preview",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/pages/ModelsPage.tsx#ModelsPage.handleRepoIdSettled",
+    "src/services/api.ts#modelApi.preview"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/monitoring",
+   "site": "src/services/api.ts:777",
+   "container": "src/services/api.ts#monitoringApi.getConfig",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.history",
+    "src/hooks/useMonitoring.ts#useMonitoring.historyQuery",
+    "src/hooks/useMonitoring.ts#useMonitoring.currentTopK",
+    "src/hooks/useMonitoring.ts#useMonitoring.configQuery",
+    "src/services/api.ts#monitoringApi.getConfig"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/monitoring/configure",
+   "site": "src/services/api.ts:788",
+   "container": "src/services/api.ts#monitoringApi.configure",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.configureMonitoring",
+    "src/hooks/useMonitoring.ts#useMonitoring.configureMutation",
+    "src/services/api.ts#monitoringApi.configure"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/monitoring/enable",
+   "site": "src/services/api.ts:802",
+   "container": "src/services/api.ts#monitoringApi.enable",
+   "body_keys": [
+    "enabled"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.enableMonitoring",
+    "src/hooks/useMonitoring.ts#useMonitoring.enableMutation",
+    "src/services/api.ts#monitoringApi.enable"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/monitoring/enable",
+   "site": "src/services/api.ts:809",
+   "container": "src/services/api.ts#monitoringApi.disable",
+   "body_keys": [
+    "enabled"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.disableMonitoring",
+    "src/hooks/useMonitoring.ts#useMonitoring.disableMutation",
+    "src/services/api.ts#monitoringApi.disable"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/monitoring/history",
+   "site": "src/services/api.ts:829",
+   "container": "src/services/api.ts#monitoringApi.clearHistory",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.clearHistory",
+    "src/hooks/useMonitoring.ts#useMonitoring.clearHistoryMutation",
+    "src/services/api.ts#monitoringApi.clearHistory"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/monitoring/history",
+   "site": "src/services/api.ts:824",
+   "container": "src/services/api.ts#monitoringApi.getHistory",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.history",
+    "src/hooks/useMonitoring.ts#useMonitoring.historyQuery",
+    "src/services/api.ts#monitoringApi.getHistory"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/monitoring/history",
+   "site": "src/services/api.ts:824",
+   "container": "src/services/api.ts#monitoringApi.getHistory",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.history",
+    "src/hooks/useMonitoring.ts#useMonitoring.historyQuery",
+    "src/services/api.ts#monitoringApi.getHistory"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/monitoring/statistics",
+   "site": "src/services/api.ts:847",
+   "container": "src/services/api.ts#monitoringApi.resetStatistics",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.resetStatistics",
+    "src/hooks/useMonitoring.ts#useMonitoring.resetStatisticsMutation",
+    "src/services/api.ts#monitoringApi.resetStatistics"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/monitoring/statistics/top",
+   "site": "src/services/api.ts:858",
+   "container": "src/services/api.ts#monitoringApi.getTopFeatures",
+   "body_keys": [
+    "k",
+    "metric"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/MonitoringPage.tsx#MonitoringPage",
+    "src/pages/MonitoringPage.tsx#MonitoringPage.{\n    history,\n    statistics,\n    isLoadingHistory,\n    isLoadingStats,\n    configureMonitoring,\n    enableMonitoring,\n    disableMonitoring,\n    isEnabling,\n    isDisabling,\n    clearHistory,\n    isClearing,\n    resetStatistics,\n    isResettingStats,\n  }",
+    "src/hooks/useMonitoring.ts#useMonitoring.statistics",
+    "src/hooks/useMonitoring.ts#useMonitoring.statisticsQuery",
+    "src/services/api.ts#monitoringApi.getTopFeatures"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes",
+   "site": "src/services/api.ts:1225",
+   "container": "src/services/api.ts#probesApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.probes",
+    "src/hooks/useProbes.ts#useProbes.probesQuery",
+    "src/services/api.ts#probesApi.list"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes",
+   "site": "src/services/api.ts:1225",
+   "container": "src/services/api.ts#probesApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.probes",
+    "src/hooks/useProbes.ts#useProbes.probesQuery",
+    "src/services/api.ts#probesApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/{}",
+   "site": "src/services/api.ts:1367",
+   "container": "src/services/api.ts#probesApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.remove",
+    "src/hooks/useProbes.ts#useProbes.deleteMutation",
+    "src/services/api.ts#probesApi.remove"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/{}/arm",
+   "site": "src/services/api.ts:1285",
+   "container": "src/services/api.ts#probesApi.arm",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.arm",
+    "src/hooks/useProbes.ts#useProbes.armMutation",
+    "src/services/api.ts#probesApi.arm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/{}/disarm",
+   "site": "src/services/api.ts:1328",
+   "container": "src/services/api.ts#probesApi.disarm",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.disarm",
+    "src/hooks/useProbes.ts#useProbes.disarmMutation",
+    "src/services/api.ts#probesApi.disarm"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/{}/parity",
+   "site": "src/services/api.ts:1299",
+   "container": "src/services/api.ts#probesApi.checkParity",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.checkParity",
+    "src/hooks/useProbes.ts#useProbes.parityMutation",
+    "src/services/api.ts#probesApi.checkParity"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/{}/recalibrate",
+   "site": "src/services/api.ts:1495",
+   "container": "src/services/api.ts#probeActionsApi.recalibrate",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeRow",
+    "src/components/probes/RecalibrateProbe.tsx#RecalibrateProbe",
+    "src/components/probes/RecalibrateProbe.tsx#RecalibrateProbe.send",
+    "src/services/api.ts#probeActionsApi.recalibrate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/behaviours",
+   "site": "src/services/api.ts:1337",
+   "container": "src/services/api.ts#probesApi.behaviours",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets.query",
+    "src/hooks/useBehaviours.ts#useBehaviours",
+    "src/services/api.ts#probesApi.behaviours"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/behaviours",
+   "site": "src/services/api.ts:1337",
+   "container": "src/services/api.ts#probesApi.behaviours",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets.query",
+    "src/hooks/useBehaviours.ts#useBehaviours",
+    "src/services/api.ts#probesApi.behaviours"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/behaviours/{}/arm",
+   "site": "src/services/api.ts:1346",
+   "container": "src/services/api.ts#probesApi.armBehaviour",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/hooks/useBehaviours.ts#useBehaviourActions.busyKey",
+    "src/hooks/useBehaviours.ts#useBehaviourActions.arm",
+    "src/services/api.ts#probesApi.armBehaviour"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/behaviours/{}/disarm",
+   "site": "src/services/api.ts:1360",
+   "container": "src/services/api.ts#probesApi.disarmBehaviour",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/hooks/useBehaviours.ts#useBehaviourActions.disarm",
+    "src/hooks/useBehaviours.ts#useBehaviourActions.disarm",
+    "src/services/api.ts#probesApi.disarmBehaviour"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/behaviours/{}/rule-signals",
+   "site": "src/services/api.ts:1439",
+   "container": "src/services/api.ts#ruleSetsApi.clearAttachment",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.detach",
+    "src/services/api.ts#ruleSetsApi.clearAttachment"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/behaviours/{}/rule-signals",
+   "site": "src/services/api.ts:1433",
+   "container": "src/services/api.ts#ruleSetsApi.attachment",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.attach",
+    "src/services/api.ts#ruleSetsApi.attachment"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/probes/behaviours/{}/rule-signals",
+   "site": "src/services/api.ts:1435",
+   "container": "src/services/api.ts#ruleSetsApi.setAttachment",
+   "body_keys": [
+    "rule_set_ids"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.attach",
+    "src/services/api.ts#ruleSetsApi.setAttachment"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/behaviours/{}/verdict",
+   "site": "src/services/api.ts:1480",
+   "container": "src/services/api.ts#probeActionsApi.clearVerdict",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourGroup",
+    "src/components/probes/BehaviourVerdictPanel.tsx#BehaviourVerdictPanel",
+    "src/services/api.ts#probeActionsApi.clearVerdict"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/behaviours/{}/verdict",
+   "site": "src/services/api.ts:1480",
+   "container": "src/services/api.ts#probeActionsApi.clearVerdict",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourGroup",
+    "src/components/probes/BehaviourVerdictPanel.tsx#BehaviourVerdictPanel",
+    "src/services/api.ts#probeActionsApi.clearVerdict"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/behaviours/{}/verdict",
+   "site": "src/services/api.ts:1474",
+   "container": "src/services/api.ts#probeActionsApi.verdict",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourGroup",
+    "src/components/probes/BehaviourVerdictPanel.tsx#BehaviourVerdictPanel",
+    "src/services/api.ts#probeActionsApi.verdict"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/probes/behaviours/{}/verdict",
+   "site": "src/services/api.ts:1476",
+   "container": "src/services/api.ts#probeActionsApi.setVerdict",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/BehaviourSets.tsx#BehaviourSets",
+    "src/components/probes/BehaviourSets.tsx#BehaviourGroup",
+    "src/components/probes/BehaviourVerdictPanel.tsx#BehaviourVerdictPanel",
+    "src/components/probes/BehaviourVerdictPanel.tsx#BehaviourVerdictPanel.attach",
+    "src/services/api.ts#probeActionsApi.setVerdict"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/events",
+   "site": "src/services/api.ts:1270",
+   "container": "src/services/api.ts#probesApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.clearEvents",
+    "src/hooks/useProbes.ts#useProbes.clearEventsMutation",
+    "src/services/api.ts#probesApi.clearEvents"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/events",
+   "site": "src/services/api.ts:1270",
+   "container": "src/services/api.ts#probesApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.clearEvents",
+    "src/hooks/useProbes.ts#useProbes.clearEventsMutation",
+    "src/services/api.ts#probesApi.clearEvents"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/events",
+   "site": "src/services/api.ts:1248",
+   "container": "src/services/api.ts#probesApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.events",
+    "src/hooks/useProbes.ts#useProbes.eventsQuery",
+    "src/services/api.ts#probesApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/events",
+   "site": "src/services/api.ts:1248",
+   "container": "src/services/api.ts#probesApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.events",
+    "src/hooks/useProbes.ts#useProbes.eventsQuery",
+    "src/services/api.ts#probesApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/events",
+   "site": "src/services/api.ts:1262",
+   "container": "src/services/api.ts#probesApi.eventsPage",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeResults",
+    "src/hooks/useProbes.ts#useProbeHistory.hasOlder",
+    "src/hooks/useProbes.ts#useProbeHistory.query",
+    "src/services/api.ts#probesApi.eventsPage"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/events/{}",
+   "site": "src/services/api.ts:1266",
+   "container": "src/services/api.ts#probesApi.eventDetail",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#RequestGroup",
+    "src/pages/ProbeMonitorsPage.tsx#EventRow",
+    "src/pages/ProbeMonitorsPage.tsx#EventContext",
+    "src/pages/ProbeMonitorsPage.tsx#EventContext.detail",
+    "src/hooks/useProbes.ts#useProbeEventDetail",
+    "src/services/api.ts#probesApi.eventDetail"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/hub/{}/definitions",
+   "site": "src/services/api.ts:1313",
+   "container": "src/services/api.ts#probesApi.hubDefinitions",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser.definitions",
+    "src/services/api.ts#probesApi.hubDefinitions"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/hub/{}/definitions",
+   "site": "src/services/api.ts:1313",
+   "container": "src/services/api.ts#probesApi.hubDefinitions",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser.definitions",
+    "src/services/api.ts#probesApi.hubDefinitions"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/hub/import",
+   "site": "src/services/api.ts:1322",
+   "container": "src/services/api.ts#probesApi.hubImport",
+   "body_keys": [
+    "filename",
+    "on_conflict",
+    "repo_id",
+    "revision"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser.importOne",
+    "src/services/api.ts#probesApi.hubImport"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/hub/search",
+   "site": "src/services/api.ts:1307",
+   "container": "src/services/api.ts#probesApi.hubSearch",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser",
+    "src/components/probes/ProbeHubBrowser.tsx#ProbeHubBrowser.repos",
+    "src/services/api.ts#probesApi.hubSearch"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/import",
+   "site": "src/services/api.ts:1236",
+   "container": "src/services/api.ts#probesApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.importProbe",
+    "src/hooks/useProbes.ts#useProbes.importMutation",
+    "src/services/api.ts#probesApi.import"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/import",
+   "site": "src/services/api.ts:1236",
+   "container": "src/services/api.ts#probesApi.import",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.importProbe",
+    "src/hooks/useProbes.ts#useProbes.importMutation",
+    "src/services/api.ts#probesApi.import"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/probes/score",
+   "site": "src/services/api.ts:1486",
+   "container": "src/services/api.ts#probeActionsApi.scoreText",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/ScoreTextBox.tsx#ScoreTextBox",
+    "src/components/probes/ScoreTextBox.tsx#ScoreTextBox.run",
+    "src/services/api.ts#probeActionsApi.scoreText"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/sessions",
+   "site": "src/services/api.ts:1378",
+   "container": "src/services/api.ts#probesApi.sessions",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SessionsPage.tsx#SessionsPage",
+    "src/pages/SessionsPage.tsx#SessionsPage.sessions",
+    "src/hooks/useProbeSessions.ts#useProbeSessions",
+    "src/hooks/useProbeSessions.ts#useProbeSessions.list",
+    "src/services/api.ts#probesApi.sessions"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/sessions/{}",
+   "site": "src/services/api.ts:1391",
+   "container": "src/services/api.ts#probesApi.deleteSession",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SessionsPage.tsx#SessionsPage",
+    "src/pages/SessionsPage.tsx#Timeline",
+    "src/pages/SessionsPage.tsx#Timeline.del",
+    "src/hooks/useProbeSessions.ts#useDeleteProbeSession",
+    "src/services/api.ts#probesApi.deleteSession"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/probes/sessions/{}",
+   "site": "src/services/api.ts:1391",
+   "container": "src/services/api.ts#probesApi.deleteSession",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SessionsPage.tsx#SessionsPage",
+    "src/pages/SessionsPage.tsx#Timeline",
+    "src/pages/SessionsPage.tsx#Timeline.del",
+    "src/hooks/useProbeSessions.ts#useDeleteProbeSession",
+    "src/services/api.ts#probesApi.deleteSession"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/sessions/{}",
+   "site": "src/services/api.ts:1383",
+   "container": "src/services/api.ts#probesApi.session",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SessionsPage.tsx#SessionsPage",
+    "src/pages/SessionsPage.tsx#SessionsPage.detail",
+    "src/hooks/useProbeSessions.ts#useProbeSession",
+    "src/services/api.ts#probesApi.session"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/sessions/{}/transcript",
+   "site": "src/services/api.ts:1387",
+   "container": "src/services/api.ts#probesApi.sessionTranscript",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SessionsPage.tsx#SessionsPage",
+    "src/pages/SessionsPage.tsx#Timeline",
+    "src/pages/SessionsPage.tsx#Timeline.showText",
+    "src/services/api.ts#probesApi.sessionTranscript"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/status",
+   "site": "src/services/api.ts:1232",
+   "container": "src/services/api.ts#probesApi.status",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage.{\n    probes,\n    probesLoaded,\n    status,\n    events,\n    importProbe,\n    importing,\n    arm,\n    arming,\n    armingId,\n    checkingParityId,\n    pendingAck,\n    dismissAck,\n    checkParity,\n    disarm,\n    remove,\n    clearEvents,\n  }",
+    "src/hooks/useProbes.ts#useProbes.status",
+    "src/hooks/useProbes.ts#useProbes.statusQuery",
+    "src/services/api.ts#probesApi.status"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/profiles",
+   "site": "src/services/api.ts:890",
+   "container": "src/services/api.ts#profileApi.list",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.profiles",
+    "src/hooks/useProfiles.ts#useProfiles.profilesQuery",
+    "src/services/api.ts#profileApi.list"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles",
+   "site": "src/services/api.ts:905",
+   "container": "src/services/api.ts#profileApi.create",
+   "body_keys": [
+    "description",
+    "layer",
+    "model_id",
+    "name",
+    "sae_id",
+    "steering"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.createProfile",
+    "src/hooks/useProfiles.ts#useProfiles.createMutation",
+    "src/services/api.ts#profileApi.create"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/profiles/{}",
+   "site": "src/services/api.ts:939",
+   "container": "src/services/api.ts#profileApi.delete",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.deleteProfile",
+    "src/hooks/useProfiles.ts#useProfiles.deleteMutation",
+    "src/services/api.ts#profileApi.delete"
+   ]
+  },
+  {
+   "method": "PATCH",
+   "path": "/api/profiles/{}",
+   "site": "src/services/api.ts:928",
+   "container": "src/services/api.ts#profileApi.update",
+   "body_keys": [
+    "description",
+    "layer",
+    "model_id",
+    "name",
+    "sae_id",
+    "steering"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.updateProfile",
+    "src/hooks/useProfiles.ts#useProfiles.updateMutation",
+    "src/services/api.ts#profileApi.update"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles/{}/activate",
+   "site": "src/services/api.ts:951",
+   "container": "src/services/api.ts#profileApi.activate",
+   "body_keys": [
+    "apply_steering"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.activateProfile",
+    "src/hooks/useProfiles.ts#useProfiles.activateMutation",
+    "src/services/api.ts#profileApi.activate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles/{}/deactivate",
+   "site": "src/services/api.ts:962",
+   "container": "src/services/api.ts#profileApi.deactivate",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.deactivateProfile",
+    "src/hooks/useProfiles.ts#useProfiles.deactivateMutation",
+    "src/services/api.ts#profileApi.deactivate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/profiles/{}/export",
+   "site": "src/services/api.ts:971",
+   "container": "src/services/api.ts#profileApi.export",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.exportProfile",
+    "src/hooks/useProfiles.ts#useProfiles.exportProfile",
+    "src/services/api.ts#profileApi.export"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles/import",
+   "site": "src/services/api.ts:979",
+   "container": "src/services/api.ts#profileApi.import",
+   "body_keys": [
+    "description",
+    "exported_at",
+    "features",
+    "model",
+    "name",
+    "sae",
+    "version"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProfilesPage.tsx#ProfilesPage",
+    "src/pages/ProfilesPage.tsx#ProfilesPage.{\n    profiles,\n    isLoading,\n    createProfile,\n    isCreating,\n    saveCurrentProfile,\n    isSavingCurrent,\n    updateProfile,\n    isUpdating,\n    deleteProfile,\n    activateProfile,\n    deactivateProfile,\n    exportProfile,\n    isExporting,\n    importProfile,\n    isImporting,\n  }",
+    "src/hooks/useProfiles.ts#useProfiles.importProfile",
+    "src/hooks/useProfiles.ts#useProfiles.importMutation",
+    "src/services/api.ts#profileApi.import"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/profiles/save-current",
+   "site": "src/services/api.ts:915",
+   "container": "src/services/api.ts#profileApi.saveCurrent",
+   "body_keys": [
+    "description",
+    "name"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{ saveCurrentProfile, isSavingCurrent: isCreating }",
+    "src/hooks/useProfiles.ts#useProfiles.saveCurrentProfile",
+    "src/hooks/useProfiles.ts#useProfiles.saveCurrentMutation",
+    "src/services/api.ts#profileApi.saveCurrent"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/rule-sets",
+   "site": "src/services/api.ts:1408",
+   "container": "src/services/api.ts#ruleSetsApi.list",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.load",
+    "src/services/api.ts#ruleSetsApi.list"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/rule-sets",
+   "site": "src/services/api.ts:1408",
+   "container": "src/services/api.ts#ruleSetsApi.list",
+   "via": "requestPage",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.load",
+    "src/services/api.ts#ruleSetsApi.list"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/rule-sets/{}",
+   "site": "src/services/api.ts:1429",
+   "container": "src/services/api.ts#ruleSetsApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/services/api.ts#ruleSetsApi.remove"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/rule-sets/{}",
+   "site": "src/services/api.ts:1410",
+   "container": "src/services/api.ts#ruleSetsApi.get",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.view",
+    "src/services/api.ts#ruleSetsApi.get"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/rule-sets/{}/evaluate",
+   "site": "src/services/api.ts:1425",
+   "container": "src/services/api.ts#ruleSetsApi.evaluate",
+   "body_keys": [
+    "messages",
+    "response",
+    "return_rule_positions",
+    "text",
+    "windows"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#TryOnText",
+    "src/components/probes/RuleSets.tsx#TryOnText.run",
+    "src/services/api.ts#ruleSetsApi.evaluate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/rule-sets/import",
+   "site": "src/services/api.ts:1412",
+   "container": "src/services/api.ts#ruleSetsApi.importDocument",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.importSet",
+    "src/services/api.ts#ruleSetsApi.importDocument"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/rule-sets/validate",
+   "site": "src/services/api.ts:1419",
+   "container": "src/services/api.ts#ruleSetsApi.validate",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.validate",
+    "src/services/api.ts#ruleSetsApi.validate"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/rule-sets/validate",
+   "site": "src/services/api.ts:1419",
+   "container": "src/services/api.ts#ruleSetsApi.validate",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ProbeMonitorsPage.tsx#ProbeMonitorsPage",
+    "src/components/probes/RuleSets.tsx#RuleSets",
+    "src/components/probes/RuleSets.tsx#RuleSets.validate",
+    "src/services/api.ts#ruleSetsApi.validate"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes",
+   "site": "src/services/api.ts:494",
+   "container": "src/services/api.ts#saeApi.listWithAttachment",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.saes",
+    "src/hooks/useSAE.ts#useSAE.saesQuery",
+    "src/services/api.ts#saeApi.listWithAttachment"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saes/{}",
+   "site": "src/services/api.ts:582",
+   "container": "src/services/api.ts#saeApi.delete",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.deleteSAE",
+    "src/hooks/useSAE.ts#useSAE.deleteMutation",
+    "src/services/api.ts#saeApi.delete"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/{}/attach",
+   "site": "src/services/api.ts:533",
+   "container": "src/services/api.ts#saeApi.attach",
+   "body_keys": [
+    "layer"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.attachSAE",
+    "src/hooks/useSAE.ts#useSAE.attachMutation",
+    "src/services/api.ts#saeApi.attach"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/{}/cancel",
+   "site": "src/services/api.ts:592",
+   "container": "src/services/api.ts#saeApi.cancelDownload",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.cancelSAE",
+    "src/hooks/useSAE.ts#useSAE.cancelMutation",
+    "src/services/api.ts#saeApi.cancelDownload"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/{}/detach",
+   "site": "src/services/api.ts:568",
+   "container": "src/services/api.ts#saeApi.detach",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.detachSAE",
+    "src/hooks/useSAE.ts#useSAE.detachMutation",
+    "src/services/api.ts#saeApi.detach"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/attach-set",
+   "site": "src/services/api.ts:556",
+   "container": "src/services/api.ts#saeApi.attachSet",
+   "body_keys": [
+    "saes"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/components/circuits/AttachmentPanel.tsx#AttachmentPanel",
+    "src/components/circuits/AttachmentPanel.tsx#AttachmentPanel.{ attachments, isLoading, error, attachSet, isAttaching }",
+    "src/hooks/useAttachments.ts#useAttachments.attachSet",
+    "src/hooks/useAttachments.ts#useAttachments.attachSetMutation",
+    "src/services/api.ts#saeApi.attachSet"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes/attachments",
+   "site": "src/services/api.ts:546",
+   "container": "src/services/api.ts#saeApi.attachments",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.attachedEntries",
+    "src/pages/SteeringPage.tsx#SteeringPage.{ data: attachments }",
+    "src/services/api.ts#saeApi.attachments"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/download",
+   "site": "src/services/api.ts:509",
+   "container": "src/services/api.ts#saeApi.download",
+   "body_keys": [
+    "file_path",
+    "repository_id",
+    "revision"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/pages/SAEPage.tsx#SAEPage.{\n    saes,\n    isLoading,\n    downloadSAE,\n    isDownloading,\n    attachSAE,\n    detachSAE,\n    isDetaching,\n    deleteSAE,\n    cancelSAE,\n  }",
+    "src/hooks/useSAE.ts#useSAE.downloadSAE",
+    "src/hooks/useSAE.ts#useSAE.downloadMutation",
+    "src/services/api.ts#saeApi.download"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/preview",
+   "site": "src/services/api.ts:520",
+   "container": "src/services/api.ts#saeApi.preview",
+   "body_keys": [
+    "hf_token",
+    "repository_id",
+    "revision"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SAEPage.tsx#SAEPage",
+    "src/components/sae/SAEDownloadForm.tsx#SAEDownloadForm",
+    "src/components/sae/SAEDownloadForm.tsx#SAEDownloadForm.handlePreview",
+    "src/services/api.ts#saeApi.preview"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saes/steering",
+   "site": "src/services/api.ts:723",
+   "container": "src/services/api.ts#steeringApi.clear",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.clearFeatures",
+    "src/hooks/useSteering.ts#useSteering.clearMutation",
+    "src/services/api.ts#steeringApi.clear"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saes/steering",
+   "site": "src/services/api.ts:723",
+   "container": "src/services/api.ts#steeringApi.clear",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.clearFeatures",
+    "src/hooks/useSteering.ts#useSteering.clearMutation",
+    "src/services/api.ts#steeringApi.clear"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes/steering",
+   "site": "src/services/api.ts:662",
+   "container": "src/services/api.ts#steeringApi.getState",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.steering",
+    "src/hooks/useSteering.ts#useSteering.steeringQuery",
+    "src/services/api.ts#steeringApi.getState"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes/steering",
+   "site": "src/services/api.ts:662",
+   "container": "src/services/api.ts#steeringApi.getState",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.steering",
+    "src/hooks/useSteering.ts#useSteering.steeringQuery",
+    "src/services/api.ts#steeringApi.getState"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering",
+   "site": "src/services/api.ts:675",
+   "container": "src/services/api.ts#steeringApi.set",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.setFeature",
+    "src/hooks/useSteering.ts#useSteering.setFeatureMutation",
+    "src/services/api.ts#steeringApi.set"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saes/steering/{}",
+   "site": "src/services/api.ts:712",
+   "container": "src/services/api.ts#steeringApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.removeFeature",
+    "src/hooks/useSteering.ts#useSteering.removeFeatureMutation",
+    "src/services/api.ts#steeringApi.remove"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/saes/steering/{}",
+   "site": "src/services/api.ts:712",
+   "container": "src/services/api.ts#steeringApi.remove",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.removeFeature",
+    "src/hooks/useSteering.ts#useSteering.removeFeatureMutation",
+    "src/services/api.ts#steeringApi.remove"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering/batch",
+   "site": "src/services/api.ts:699",
+   "container": "src/services/api.ts#steeringApi.batch",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.batchSetFeatures",
+    "src/hooks/useSteering.ts#useSteering.batchMutation",
+    "src/services/api.ts#steeringApi.batch"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering/disable",
+   "site": "src/services/api.ts:747",
+   "container": "src/services/api.ts#steeringApi.disable",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.disableSteering",
+    "src/hooks/useSteering.ts#useSteering.disableMutation",
+    "src/services/api.ts#steeringApi.disable"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering/disable",
+   "site": "src/services/api.ts:747",
+   "container": "src/services/api.ts#steeringApi.disable",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.disableSteering",
+    "src/hooks/useSteering.ts#useSteering.disableMutation",
+    "src/services/api.ts#steeringApi.disable"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering/enable",
+   "site": "src/services/api.ts:735",
+   "container": "src/services/api.ts#steeringApi.enable",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.enableSteering",
+    "src/hooks/useSteering.ts#useSteering.enableMutation",
+    "src/services/api.ts#steeringApi.enable"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/saes/steering/enable",
+   "site": "src/services/api.ts:735",
+   "container": "src/services/api.ts#steeringApi.enable",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SteeringPage.tsx#SteeringPage",
+    "src/pages/SteeringPage.tsx#SteeringPage.{\n    steering: targetSteering,\n    isLoading,\n    setFeature,\n    isSetting,\n    batchSetFeatures,\n    removeFeature,\n    isRemoving,\n    clearFeatures,\n    isClearing,\n    enableSteering,\n    disableSteering,\n    isEnabling,\n    isDisabling,\n  }",
+    "src/hooks/useSteering.ts#useSteering.enableSteering",
+    "src/hooks/useSteering.ts#useSteering.enableMutation",
+    "src/services/api.ts#steeringApi.enable"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/sensing/{}/config",
+   "site": "src/services/api.ts:1531",
+   "container": "src/services/api.ts#sensingApi.setConfig",
+   "body_keys": [
+    "min_k"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.setMinK",
+    "src/hooks/useSensing.ts#useSensing.configMutation",
+    "src/services/api.ts#sensingApi.setConfig"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/sensing/{}/disable",
+   "site": "src/services/api.ts:1524",
+   "container": "src/services/api.ts#sensingApi.setEnabled",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{ setEnabled: setSensingEnabled }",
+    "src/hooks/useSensing.ts#useSensingToggle.setEnabled",
+    "src/hooks/useSensing.ts#useSensingToggle.toggleMutation",
+    "src/services/api.ts#sensingApi.setEnabled"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/sensing/{}/enable",
+   "site": "src/services/api.ts:1524",
+   "container": "src/services/api.ts#sensingApi.setEnabled",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/pages/ClustersPage.tsx#ClustersPage.{ setEnabled: setSensingEnabled }",
+    "src/hooks/useSensing.ts#useSensingToggle.setEnabled",
+    "src/hooks/useSensing.ts#useSensingToggle.toggleMutation",
+    "src/services/api.ts#sensingApi.setEnabled"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/sensing/events",
+   "site": "src/services/api.ts:1519",
+   "container": "src/services/api.ts#sensingApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.clearEvents",
+    "src/hooks/useSensing.ts#useSensing.clearMutation",
+    "src/services/api.ts#sensingApi.clearEvents"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/sensing/events",
+   "site": "src/services/api.ts:1519",
+   "container": "src/services/api.ts#sensingApi.clearEvents",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.clearEvents",
+    "src/hooks/useSensing.ts#useSensing.clearMutation",
+    "src/services/api.ts#sensingApi.clearEvents"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/sensing/events",
+   "site": "src/services/api.ts:1510",
+   "container": "src/services/api.ts#sensingApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.events",
+    "src/hooks/useSensing.ts#useSensing.eventsQuery",
+    "src/services/api.ts#sensingApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/sensing/events",
+   "site": "src/services/api.ts:1510",
+   "container": "src/services/api.ts#sensingApi.events",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.events",
+    "src/hooks/useSensing.ts#useSensing.eventsQuery",
+    "src/services/api.ts#sensingApi.events"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/sensing/events/{}",
+   "site": "src/services/api.ts:1514",
+   "container": "src/services/api.ts#sensingApi.eventDetail",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingEventDetail.tsx#SensingEventDetail",
+    "src/components/clusters/sensing/SensingEventDetail.tsx#SensingEventDetail.detailQuery",
+    "src/hooks/useSensing.ts#useSensingEventDetail",
+    "src/services/api.ts#sensingApi.eventDetail"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/sensing/status",
+   "site": "src/services/api.ts:1502",
+   "container": "src/services/api.ts#sensingApi.status",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ClustersPage.tsx#ClustersPage",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel",
+    "src/components/clusters/sensing/SensingPanel.tsx#SensingPanel.{ status, events, totalEvents, eventsLoading, clearEvents, setMinK }",
+    "src/hooks/useSensing.ts#useSensing.status",
+    "src/hooks/useSensing.ts#useSensing.statusQuery",
+    "src/services/api.ts#sensingApi.status"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/api/settings/hf-token",
+   "site": "src/services/api.ts:1599",
+   "container": "src/services/api.ts#settingsApi.clearHfToken",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings.clear",
+    "src/services/api.ts#settingsApi.clearHfToken"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/settings/hf-token",
+   "site": "src/services/api.ts:1591",
+   "container": "src/services/api.ts#settingsApi.getHfToken",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/ModelsPage.tsx#ModelsPage",
+    "src/hooks/useHfTokenStatus.ts#useHfTokenStatus",
+    "src/services/api.ts#settingsApi.getHfToken"
+   ]
+  },
+  {
+   "method": "PUT",
+   "path": "/api/settings/hf-token",
+   "site": "src/services/api.ts:1594",
+   "container": "src/services/api.ts#settingsApi.saveHfToken",
+   "body_keys": [
+    "token"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings.save",
+    "src/services/api.ts#settingsApi.saveHfToken"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/settings/hf-token/test",
+   "site": "src/services/api.ts:1602",
+   "container": "src/services/api.ts#settingsApi.testHfToken",
+   "body_keys": "unresolved",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/SettingsPage.tsx#SettingsPage",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings",
+    "src/components/settings/HfTokenSettings.tsx#HfTokenSettings.test",
+    "src/services/api.ts#settingsApi.testHfToken"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/weights/adapter",
+   "site": "src/services/api.ts:1025",
+   "container": "src/services/api.ts#weightsApi.adapter",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/WeightsCard.tsx#WeightsCard",
+    "src/components/dashboard/WeightsCard.tsx#WeightsCard.adapterText",
+    "src/components/dashboard/WeightsCard.tsx#describeAdapter",
+    "src/hooks/useWeightsStatus.ts#useWeightsStatus.adapterLoading",
+    "src/hooks/useWeightsStatus.ts#useWeightsStatus.adapterQuery",
+    "src/services/api.ts#weightsApi.adapter"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/weights/adapter/load",
+   "site": "src/services/api.ts:1032",
+   "container": "src/services/api.ts#weightsApi.loadAdapter",
+   "body_keys": [
+    "path"
+   ],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions.run",
+    "src/services/api.ts#weightsApi.loadAdapter"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/weights/adapter/unload",
+   "site": "src/services/api.ts:1036",
+   "container": "src/services/api.ts#weightsApi.unloadAdapter",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions.run",
+    "src/services/api.ts#weightsApi.unloadAdapter"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/api/weights/clear-stale",
+   "site": "src/services/api.ts:1040",
+   "container": "src/services/api.ts#weightsApi.clearStale",
+   "body_keys": [],
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions",
+    "src/components/dashboard/WeightsOperatorActions.tsx#WeightsOperatorActions.run",
+    "src/services/api.ts#weightsApi.clearStale"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/api/weights/status",
+   "site": "src/services/api.ts:1022",
+   "container": "src/services/api.ts#weightsApi.status",
+   "via": "request",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/WeightsCard.tsx#WeightsCard",
+    "src/hooks/useWeightsStatus.ts#useWeightsStatus.statusLoading",
+    "src/hooks/useWeightsStatus.ts#useWeightsStatus.statusQuery",
+    "src/services/api.ts#weightsApi.status"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/v1/batches",
+   "site": "src/services/api.ts:1107",
+   "container": "src/services/api.ts#batchesApi.list",
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard.{ data, error }",
+    "src/services/api.ts#batchesApi.list"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches",
+   "site": "src/services/api.ts:1109",
+   "container": "src/services/api.ts#batchesApi.create",
+   "body_keys": [
+    "completion_window",
+    "endpoint",
+    "input_file_id"
+   ],
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard.start",
+    "src/services/api.ts#batchesApi.create"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/v1/batches/{}/cancel",
+   "site": "src/services/api.ts:1114",
+   "container": "src/services/api.ts#batchesApi.cancel",
+   "body_keys": [],
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard",
+    "src/components/dashboard/BatchesCard.tsx#BatchesCard.cancel",
+    "src/services/api.ts#batchesApi.cancel"
+   ]
+  },
+  {
+   "method": "GET",
+   "path": "/v1/files",
+   "site": "src/services/api.ts:1072",
+   "container": "src/services/api.ts#batchFilesApi.list",
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard.{ data, error }",
+    "src/services/api.ts#batchFilesApi.list"
+   ]
+  },
+  {
+   "method": "POST",
+   "path": "/v1/files",
+   "site": "src/services/api.ts:1083",
+   "container": "src/services/api.ts#batchFilesApi.upload",
+   "body_keys": "unresolved",
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard.upload",
+    "src/services/api.ts#batchFilesApi.upload"
+   ]
+  },
+  {
+   "method": "DELETE",
+   "path": "/v1/files/{}",
+   "site": "src/services/api.ts:1074",
+   "container": "src/services/api.ts#batchFilesApi.remove",
+   "body_keys": [],
+   "via": "requestJson",
+   "chain": [
+    "src/main.tsx",
+    "src/App.tsx#App",
+    "src/App.tsx#AppContent",
+    "src/pages/DashboardPage.tsx#DashboardPage",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard",
+    "src/components/dashboard/BatchFilesCard.tsx#BatchFilesCard.remove",
+    "src/services/api.ts#batchFilesApi.remove"
+   ]
+  }
+ ],
+ "unmounted": [
+  {
+   "method": "GET",
+   "path": "/api/circuits/active",
+   "site": "src/services/circuits.ts:35",
+   "container": "src/services/circuits.ts#circuitApi.active",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/health",
+   "site": "src/services/api.ts:1013",
+   "container": "src/services/api.ts#serverApi.health",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/jlens/watch-events/{}",
+   "site": "src/services/jlens.ts:124",
+   "container": "src/services/jlens.ts#jlensApi.watchEvent",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/models/{}",
+   "site": "src/services/api.ts:331",
+   "container": "src/services/api.ts#modelApi.get",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/monitoring/statistics",
+   "site": "src/services/api.ts:842",
+   "container": "src/services/api.ts#monitoringApi.getStatistics",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/monitoring/statistics",
+   "site": "src/services/api.ts:842",
+   "container": "src/services/api.ts#monitoringApi.getStatistics",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/probes/{}",
+   "site": "src/services/api.ts:1229",
+   "container": "src/services/api.ts#probesApi.get",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/profiles/{}",
+   "site": "src/services/api.ts:897",
+   "container": "src/services/api.ts#profileApi.get",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes",
+   "site": "src/services/api.ts:486",
+   "container": "src/services/api.ts#saeApi.list",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/saes/{}",
+   "site": "src/services/api.ts:501",
+   "container": "src/services/api.ts#saeApi.get",
+   "via": "request"
+  },
+  {
+   "method": "GET",
+   "path": "/api/status",
+   "site": "src/services/api.ts:1007",
+   "container": "src/services/api.ts#serverApi.getStatus",
+   "via": "request"
+  }
+ ],
+ "unresolved": [],
+ "external": [],
+ "sockets": [
+  {
+   "event": "(connect)",
+   "site": "src/services/socket.ts:92",
+   "container": "src/services/socket.ts#SocketClient.connect",
+   "via": "io",
+   "mounted": true
+  },
+  {
+   "event": "monitoring:join",
+   "site": "src/services/socket.ts:346",
+   "container": "src/services/socket.ts#SocketClient.joinRooms",
+   "via": "emit",
+   "mounted": true
+  },
+  {
+   "event": "system:join",
+   "site": "src/services/socket.ts:350",
+   "container": "src/services/socket.ts#SocketClient.joinRooms",
+   "via": "emit",
+   "mounted": true
+  }
+ ]
+}

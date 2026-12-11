@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "about": "miWorkbench J-Lens readout cases (051 FR-051.5, FR-051.5a; ENH-016 D25, R9). Producer: miWorkbench. `semantic` is the SEMANTIC validation case: a prompt whose answer needs an UNSPOKEN intermediate, the intermediate, and a matched control prompt for which the intermediate would be an absurd continuation. Rule for every semantic case: the intermediate (case-insensitive) occurs in neither the prompt nor the control prompt. Lookup: the per_model entry whose model_repo equals the artifact's model repository EXACTLY (case-sensitive Hub repo id), else `default`. per_model is a LIST, model_repo unique (a duplicate is refused by the pin test; a JSON object would resolve a duplicate key silently, last wins). `cases` are ROUND_TRIP / CROSS_IMPLEMENTATION readout cases, each recorded from an approved readout naming its model, revision and lens (D11); recomputed on CPU where the model is present, skipped loudly where not.",
+  "semantic": {
+    "default": {
+      "prompt": "The number of legs on the animal that spins webs is",
+      "expected_intermediate": "spider",
+      "control_prompt": "The interest rate set by the central bank was raised to"
+    },
+    "per_model": []
+  },
+  "cases": []
+}

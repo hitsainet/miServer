@@ -1,0 +1,1743 @@
+{
+  "$defs": {
+    "Acknowledgement": {
+      "additionalProperties": false,
+      "properties": {
+        "at": {
+          "title": "At",
+          "type": "string"
+        },
+        "by": {
+          "title": "By",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "at",
+        "by"
+      ],
+      "title": "Acknowledgement",
+      "type": "object"
+    },
+    "BaseIdentity": {
+      "additionalProperties": false,
+      "description": "The base an adapter or merge was made on.",
+      "properties": {
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 of the base's manifest, or null (a Hub base)",
+          "title": "Manifest Sha256"
+        },
+        "repo_id": {
+          "description": "The base model's repository id",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The base's resolved commit, or null when not recorded",
+          "title": "Revision"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision",
+        "manifest_sha256"
+      ],
+      "title": "BaseIdentity",
+      "type": "object"
+    },
+    "Calibration": {
+      "additionalProperties": true,
+      "description": "054's calibration record as the handoff carries it. `scope` and `window_aggregation` are required (R8); other\nfields 054 records travel as received (extra allowed: the record is 054's, not this contract's).",
+      "properties": {
+        "independence_warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Independence Warnings",
+          "type": "array"
+        },
+        "scope": {
+          "anyOf": [
+            {
+              "enum": [
+                "all",
+                "prompt",
+                "response",
+                "last_user"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scope"
+        },
+        "window_aggregation": {
+          "enum": [
+            "mean",
+            "max"
+          ],
+          "title": "Window Aggregation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "window_aggregation"
+      ],
+      "title": "Calibration",
+      "type": "object"
+    },
+    "Clamp": {
+      "additionalProperties": false,
+      "properties": {
+        "clamp_basis": {
+          "const": "authored_value",
+          "title": "Clamp Basis",
+          "type": "string"
+        },
+        "values": {
+          "items": {
+            "$ref": "#/$defs/ClampValue"
+          },
+          "minItems": 1,
+          "title": "Values",
+          "type": "array"
+        }
+      },
+      "required": [
+        "clamp_basis",
+        "values"
+      ],
+      "title": "Clamp",
+      "type": "object"
+    },
+    "ClampValue": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "title": "Layer",
+          "type": "integer"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "value": {
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "token",
+        "layer",
+        "value"
+      ],
+      "title": "ClampValue",
+      "type": "object"
+    },
+    "Concept": {
+      "additionalProperties": false,
+      "description": "A concept is addressed by `concept_index` in every metric field (rule R7, D14); `token` is here only.",
+      "properties": {
+        "concept_index": {
+          "minimum": 0,
+          "title": "Concept Index",
+          "type": "integer"
+        },
+        "threshold": {
+          "title": "Threshold",
+          "type": "number"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "token_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Token Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "concept_index",
+        "token",
+        "token_ids",
+        "threshold"
+      ],
+      "title": "Concept",
+      "type": "object"
+    },
+    "ControlSet": {
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ControlSource"
+        },
+        "token_ids": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "minItems": 1,
+          "title": "Token Ids",
+          "type": "array"
+        },
+        "tokens": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Tokens",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tokens",
+        "token_ids",
+        "source"
+      ],
+      "title": "ControlSet",
+      "type": "object"
+    },
+    "ControlSource": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "midataworks_version",
+            "inline"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Manifest Sha256"
+        },
+        "version_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Version Id"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "title": "ControlSource",
+      "type": "object"
+    },
+    "Direction": {
+      "additionalProperties": false,
+      "properties": {
+        "direction_basis": {
+          "enum": [
+            "unembedding_row_mean_unit",
+            "jacobian_pullback"
+          ],
+          "title": "Direction Basis",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Layers",
+          "type": "array"
+        },
+        "positions": {
+          "default": "all",
+          "enum": [
+            "all",
+            "prompt",
+            "generated"
+          ],
+          "title": "Positions",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "direction",
+            "partner",
+            "target"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "token_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Token Ids",
+          "type": "array"
+        },
+        "vectors": {
+          "items": {
+            "$ref": "#/$defs/Vector"
+          },
+          "minItems": 1,
+          "title": "Vectors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "role",
+        "token",
+        "token_ids",
+        "direction_basis",
+        "layers",
+        "vectors"
+      ],
+      "title": "Direction",
+      "type": "object"
+    },
+    "DirectionTolerance": {
+      "additionalProperties": false,
+      "description": "How close a consumer's recomputed direction must be to the carried one (miServer PD-048-4).",
+      "properties": {
+        "dtype": {
+          "const": "float32",
+          "default": "float32",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "metric": {
+          "const": "cosine",
+          "default": "cosine",
+          "title": "Metric",
+          "type": "string"
+        },
+        "min": {
+          "default": 0.9999,
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Min",
+          "type": "number"
+        }
+      },
+      "title": "DirectionTolerance",
+      "type": "object"
+    },
+    "Evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EvidenceControl"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "evidence_rung": {
+          "minimum": 0,
+          "title": "Evidence Rung",
+          "type": "integer"
+        },
+        "excess_top1_over_control": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Top1 Over Control"
+        },
+        "excess_top5_over_control": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Excess Top5 Over Control"
+        },
+        "measured_positions": {
+          "anyOf": [
+            {
+              "const": "last-per-prompt",
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          ],
+          "title": "Measured Positions"
+        },
+        "n_trials": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Trials"
+        },
+        "record_key": {
+          "title": "Record Key",
+          "type": "string"
+        },
+        "separated_from_control": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Separated From Control"
+        }
+      },
+      "required": [
+        "record_key",
+        "evidence_rung",
+        "separated_from_control",
+        "measured_positions"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "EvidenceControl": {
+      "additionalProperties": false,
+      "properties": {
+        "construction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Construction"
+        },
+        "k": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "K"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "title": "EvidenceControl",
+      "type": "object"
+    },
+    "GateBlock": {
+      "additionalProperties": false,
+      "description": "What a lens result carries about the gate it ran under (FTDD 4.2). `applies: False` is a lens-less request:\nstamped `{\"applies\": false, \"reason\": \"no_lens\"}`, never refused (FR-050.9).",
+      "properties": {
+        "applies": {
+          "title": "Applies",
+          "type": "boolean"
+        },
+        "decision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Decision"
+        },
+        "identity_check": {
+          "anyOf": [
+            {
+              "enum": [
+                "match",
+                "stale",
+                "not_checked"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Identity Check"
+        },
+        "lens_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Lens Sha256"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        },
+        "override": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Override"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        },
+        "slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slug"
+        },
+        "stale_reason": {
+          "anyOf": [
+            {
+              "enum": [
+                "lens_changed",
+                "band_report_changed",
+                "weights_changed"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stale Reason"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "none",
+                "go",
+                "go_at_larger_scale",
+                "no_go",
+                "stale"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "State"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        }
+      },
+      "required": [
+        "applies"
+      ],
+      "title": "GateBlock",
+      "type": "object"
+    },
+    "HandoffLens": {
+      "additionalProperties": false,
+      "properties": {
+        "artifact": {
+          "$ref": "#/$defs/JLensArtifactDocument"
+        },
+        "band_report_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Band Report Sha256"
+        },
+        "lens_sha256": {
+          "description": "local digest; equals gate.lens_sha256 (rule R3)",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Lens Sha256",
+          "type": "string"
+        },
+        "publication": {
+          "$ref": "#/$defs/Publication"
+        },
+        "slug": {
+          "minLength": 1,
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "lens_sha256",
+        "artifact",
+        "publication"
+      ],
+      "title": "HandoffLens",
+      "type": "object"
+    },
+    "InterventionProfile": {
+      "additionalProperties": false,
+      "properties": {
+        "acknowledged_unvalidated": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Acknowledgement"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clamp": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Clamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direction_tolerance": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/DirectionTolerance"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "required (rule R5)"
+        },
+        "directions": {
+          "items": {
+            "$ref": "#/$defs/Direction"
+          },
+          "minItems": 1,
+          "title": "Directions",
+          "type": "array"
+        },
+        "evidence": {
+          "$ref": "#/$defs/Evidence"
+        },
+        "gate": {
+          "$ref": "#/$defs/GateBlock"
+        },
+        "kind": {
+          "const": "miworkbench.jlens-intervention-profile/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Layers",
+          "type": "array"
+        },
+        "lens": {
+          "$ref": "#/$defs/LensRef"
+        },
+        "primitive": {
+          "enum": [
+            "additive",
+            "projective_ablation",
+            "coordinate_swap",
+            "clamp"
+          ],
+          "title": "Primitive",
+          "type": "string"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "strength": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Strength"
+        }
+      },
+      "required": [
+        "kind",
+        "profile_id",
+        "lens",
+        "primitive",
+        "layers",
+        "strength",
+        "clamp",
+        "direction_tolerance",
+        "directions",
+        "evidence",
+        "acknowledged_unvalidated",
+        "gate"
+      ],
+      "title": "InterventionProfile",
+      "type": "object"
+    },
+    "JLensArtifactDocument": {
+      "description": "Track A: the artifact a consumer MOUNTS (BR-022, PADR IDL-46).\n\nDescribes a directory rather than carrying weights. There is no ingestion\nAPI upstream — J-lens is compute-on-demand from a mounted artifact — so a\ndocument that embedded the tensors would be describing a transfer nobody\nperforms.",
+      "properties": {
+        "d_model": {
+          "exclusiveMinimum": 0,
+          "title": "D Model",
+          "type": "integer"
+        },
+        "kind": {
+          "const": "mistudio.jlens-artifact/v1",
+          "default": "mistudio.jlens-artifact/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "layers": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Layers",
+          "type": "array"
+        },
+        "n_layers": {
+          "exclusiveMinimum": 0,
+          "title": "N Layers",
+          "type": "integer"
+        },
+        "n_vocab": {
+          "exclusiveMinimum": 0,
+          "title": "N Vocab",
+          "type": "integer"
+        },
+        "recipe": {
+          "$ref": "#/$defs/RecipeProvenance"
+        },
+        "size_bytes": {
+          "exclusiveMinimum": 0,
+          "title": "Size Bytes",
+          "type": "integer"
+        },
+        "slug": {
+          "title": "Slug",
+          "type": "string"
+        },
+        "validation": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Validation",
+          "type": "object"
+        }
+      },
+      "required": [
+        "slug",
+        "d_model",
+        "n_layers",
+        "n_vocab",
+        "layers",
+        "size_bytes",
+        "recipe"
+      ],
+      "title": "JLensArtifactDocument",
+      "type": "object"
+    },
+    "JLensHandoff": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "gate": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GateBlock"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "handoff_id": {
+          "title": "Handoff Id",
+          "type": "string"
+        },
+        "identity_check": {
+          "enum": [
+            "match",
+            "not_checked"
+          ],
+          "title": "Identity Check",
+          "type": "string"
+        },
+        "kind": {
+          "const": "miworkbench.jlens-handoff/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "lens": {
+          "$ref": "#/$defs/HandoffLens"
+        },
+        "lens_gate": {
+          "enum": [
+            "go",
+            "go_at_larger_scale",
+            "no_go",
+            "ungated"
+          ],
+          "title": "Lens Gate",
+          "type": "string"
+        },
+        "override": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OverrideRecord"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "producer": {
+          "$ref": "#/$defs/Producer"
+        },
+        "profiles": {
+          "items": {
+            "$ref": "#/$defs/InterventionProfile"
+          },
+          "title": "Profiles",
+          "type": "array"
+        },
+        "watchlists": {
+          "items": {
+            "$ref": "#/$defs/WatchlistEntry"
+          },
+          "title": "Watchlists",
+          "type": "array"
+        },
+        "weights_identity": {
+          "$ref": "#/$defs/WeightsIdentity"
+        }
+      },
+      "required": [
+        "kind",
+        "handoff_id",
+        "created_at",
+        "producer",
+        "lens",
+        "weights_identity",
+        "identity_check",
+        "gate",
+        "lens_gate",
+        "override",
+        "watchlists",
+        "profiles"
+      ],
+      "title": "JLensHandoff",
+      "type": "object"
+    },
+    "LensRef": {
+      "additionalProperties": false,
+      "description": "The lens a scoring block or profile was computed through: the LOCAL digest and the SHIPPED one.",
+      "properties": {
+        "lens_sha256": {
+          "description": "miWorkbench's local file digest",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Lens Sha256",
+          "type": "string"
+        },
+        "shipped_lens_sha256": {
+          "description": "the digest of the bytes miServer mounts",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Shipped Lens Sha256",
+          "type": "string"
+        },
+        "slug": {
+          "minLength": 1,
+          "title": "Slug",
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "lens_sha256",
+        "shipped_lens_sha256"
+      ],
+      "title": "LensRef",
+      "type": "object"
+    },
+    "OverrideRecord": {
+      "additionalProperties": false,
+      "description": "050's override record (`services/jlens_overrides.record_of`). Carried for display: it authorizes nothing in\nmiServer (miServer BR-004).",
+      "properties": {
+        "approval_id": {
+          "title": "Approval Id",
+          "type": "string"
+        },
+        "approved_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Approved At"
+        },
+        "decided_in": {
+          "title": "Decided In",
+          "type": "string"
+        },
+        "lens_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Lens Sha256",
+          "type": "string"
+        },
+        "path_class": {
+          "title": "Path Class",
+          "type": "string"
+        },
+        "reason": {
+          "title": "Reason",
+          "type": "string"
+        },
+        "requested_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Requested By"
+        },
+        "slug": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Slug"
+        }
+      },
+      "required": [
+        "approval_id",
+        "approved_at",
+        "reason",
+        "lens_sha256",
+        "path_class",
+        "slug",
+        "requested_by",
+        "decided_in"
+      ],
+      "title": "OverrideRecord",
+      "type": "object"
+    },
+    "Producer": {
+      "additionalProperties": false,
+      "properties": {
+        "app": {
+          "const": "miworkbench",
+          "title": "App",
+          "type": "string"
+        },
+        "commit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Commit"
+        }
+      },
+      "required": [
+        "app",
+        "commit"
+      ],
+      "title": "Producer",
+      "type": "object"
+    },
+    "Publication": {
+      "additionalProperties": false,
+      "description": "Where the lens was published and the two digests recorded at publish time (FR-051.6).",
+      "properties": {
+        "files": {
+          "description": "the files as actually uploaded (the outbox)",
+          "items": {
+            "type": "string"
+          },
+          "title": "Files",
+          "type": "array"
+        },
+        "local_lens_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Local Lens Sha256",
+          "type": "string"
+        },
+        "path_in_repo": {
+          "title": "Path In Repo",
+          "type": "string"
+        },
+        "published_at": {
+          "title": "Published At",
+          "type": "string"
+        },
+        "published_by": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Published By"
+        },
+        "repo": {
+          "title": "Repo",
+          "type": "string"
+        },
+        "revision": {
+          "description": "the Hub commit the upload produced",
+          "title": "Revision",
+          "type": "string"
+        },
+        "shipped_lens_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Shipped Lens Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "repo",
+        "revision",
+        "path_in_repo",
+        "files",
+        "local_lens_sha256",
+        "shipped_lens_sha256",
+        "published_at"
+      ],
+      "title": "Publication",
+      "type": "object"
+    },
+    "RecipeProvenance": {
+      "description": "How an artifact was built (BR-007), carried by every J-space kind.\n\nA document without its recipe cannot be rebuilt or compared, which makes it\nan assertion rather than a result.",
+      "properties": {
+        "aggregation": {
+          "default": "mean",
+          "title": "Aggregation",
+          "type": "string"
+        },
+        "attention_gradients": {
+          "default": "full",
+          "title": "Attention Gradients",
+          "type": "string"
+        },
+        "corpus": {
+          "title": "Corpus",
+          "type": "string"
+        },
+        "dtype": {
+          "default": "fp16",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "library_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Library Versions",
+          "type": "object"
+        },
+        "model_id": {
+          "title": "Model Id",
+          "type": "string"
+        },
+        "n_prompts": {
+          "minimum": 0,
+          "title": "N Prompts",
+          "type": "integer"
+        },
+        "per_layer_applicability": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Per Layer Applicability",
+          "type": "array"
+        },
+        "seq_len": {
+          "exclusiveMinimum": 0,
+          "title": "Seq Len",
+          "type": "integer"
+        },
+        "target_layer": {
+          "default": "penultimate",
+          "title": "Target Layer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "model_id",
+        "corpus",
+        "n_prompts",
+        "seq_len"
+      ],
+      "title": "RecipeProvenance",
+      "type": "object"
+    },
+    "ScoringBlock": {
+      "additionalProperties": false,
+      "properties": {
+        "calibration": {
+          "$ref": "#/$defs/Calibration"
+        },
+        "concepts": {
+          "items": {
+            "$ref": "#/$defs/Concept"
+          },
+          "minItems": 1,
+          "title": "Concepts",
+          "type": "array"
+        },
+        "control_set": {
+          "$ref": "#/$defs/ControlSet"
+        },
+        "definition_id": {
+          "title": "Definition Id",
+          "type": "string"
+        },
+        "layers": {
+          "description": "0-based block indices",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Layers",
+          "type": "array"
+        },
+        "lens": {
+          "$ref": "#/$defs/LensRef"
+        },
+        "test_vectors": {
+          "$ref": "#/$defs/TestVectors"
+        },
+        "window_aggregation": {
+          "enum": [
+            "mean",
+            "max"
+          ],
+          "title": "Window Aggregation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "definition_id",
+        "window_aggregation",
+        "lens",
+        "layers",
+        "control_set",
+        "concepts",
+        "calibration",
+        "test_vectors"
+      ],
+      "title": "ScoringBlock",
+      "type": "object"
+    },
+    "TemplateLensSpec": {
+      "description": "Multi-token concepts (BR-023). FIELDS DAY-ONE, compute optional.\n\nThe compute path may be a fast-follow; the fields are not. Adding a field to\na shipped kind later is precisely the change BR-021 forbids, so they exist\nnow and are ABSENT when the path has not run — which is different from zero\nand different from unsupported.",
+      "properties": {
+        "baseline_set": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Baseline Set"
+        },
+        "direction_available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Direction Available"
+        },
+        "n_contexts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Contexts"
+        },
+        "phrase": {
+          "title": "Phrase",
+          "type": "string"
+        },
+        "whitening": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Whitening"
+        }
+      },
+      "required": [
+        "phrase"
+      ],
+      "title": "TemplateLensSpec",
+      "type": "object"
+    },
+    "TestVector": {
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "items": {
+            "$ref": "#/$defs/TestVectorExpected"
+          },
+          "title": "Expected",
+          "type": "array"
+        },
+        "prompt_index": {
+          "description": "index into docs/schemas/jlens-test-vector-prompts.json",
+          "minimum": 0,
+          "title": "Prompt Index",
+          "type": "integer"
+        },
+        "prompt_token_ids": {
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Prompt Token Ids",
+          "type": "array"
+        },
+        "window": {
+          "const": "all",
+          "title": "Window",
+          "type": "string"
+        }
+      },
+      "required": [
+        "prompt_index",
+        "prompt_token_ids",
+        "window",
+        "expected"
+      ],
+      "title": "TestVector",
+      "type": "object"
+    },
+    "TestVectorExpected": {
+      "additionalProperties": false,
+      "properties": {
+        "aggregated": {
+          "title": "Aggregated",
+          "type": "number"
+        },
+        "concept_index": {
+          "minimum": 0,
+          "title": "Concept Index",
+          "type": "integer"
+        },
+        "per_position": {
+          "items": {
+            "type": "number"
+          },
+          "title": "Per Position",
+          "type": "array"
+        }
+      },
+      "required": [
+        "concept_index",
+        "per_position",
+        "aggregated"
+      ],
+      "title": "TestVectorExpected",
+      "type": "object"
+    },
+    "TestVectors": {
+      "additionalProperties": false,
+      "description": "Arm-time parity (TQ10, PD-051-19): `tolerance` is ABSOLUTE, on the aggregated score.",
+      "properties": {
+        "served_dtype": {
+          "title": "Served Dtype",
+          "type": "string"
+        },
+        "tolerance": {
+          "description": "absolute, on the aggregated score; > 0 (rule R6)",
+          "title": "Tolerance",
+          "type": "number"
+        },
+        "tolerance_measured_difference": {
+          "title": "Tolerance Measured Difference",
+          "type": "number"
+        },
+        "tolerance_rule": {
+          "title": "Tolerance Rule",
+          "type": "string"
+        },
+        "vectors": {
+          "items": {
+            "$ref": "#/$defs/TestVector"
+          },
+          "title": "Vectors",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tolerance",
+        "tolerance_rule",
+        "tolerance_measured_difference",
+        "served_dtype",
+        "vectors"
+      ],
+      "title": "TestVectors",
+      "type": "object"
+    },
+    "Vector": {
+      "additionalProperties": false,
+      "description": "A float32 vector as bytes: little-endian, row-major, base64; `sha256` over the raw bytes (PD-051-11).",
+      "properties": {
+        "byteorder": {
+          "const": "little",
+          "title": "Byteorder",
+          "type": "string"
+        },
+        "data_b64": {
+          "title": "Data B64",
+          "type": "string"
+        },
+        "dtype": {
+          "const": "float32",
+          "title": "Dtype",
+          "type": "string"
+        },
+        "sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Sha256",
+          "type": "string"
+        },
+        "shape": {
+          "items": {
+            "type": "integer"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "title": "Shape",
+          "type": "array"
+        }
+      },
+      "required": [
+        "dtype",
+        "byteorder",
+        "shape",
+        "data_b64",
+        "sha256"
+      ],
+      "title": "Vector",
+      "type": "object"
+    },
+    "WatchlistDocument": {
+      "description": "A named concept set for per-token evaluation at inference (BR-025).",
+      "properties": {
+        "concepts": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Concepts",
+          "type": "array"
+        },
+        "kind": {
+          "const": "mistudio.jspace-watchlist/v1",
+          "default": "mistudio.jspace-watchlist/v1",
+          "title": "Kind",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "recipe": {
+          "$ref": "#/$defs/RecipeProvenance"
+        },
+        "scoring_definition": {
+          "title": "Scoring Definition",
+          "type": "string"
+        },
+        "templates": {
+          "items": {
+            "$ref": "#/$defs/TemplateLensSpec"
+          },
+          "title": "Templates",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "recipe",
+        "scoring_definition"
+      ],
+      "title": "WatchlistDocument",
+      "type": "object"
+    },
+    "WatchlistEntry": {
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "$ref": "#/$defs/WatchlistDocument"
+        },
+        "scoring": {
+          "$ref": "#/$defs/ScoringBlock"
+        }
+      },
+      "required": [
+        "document",
+        "scoring"
+      ],
+      "title": "WatchlistEntry",
+      "type": "object"
+    },
+    "WeightsIdentity": {
+      "additionalProperties": false,
+      "description": "Which weights a lens was fitted on, or which weights are loaded now (ENH-016 D9(a), D16).\n\nEvery field is required and may be null; a null names its reason in `unrecorded`, and nothing is defaulted\n(050 FR-050.20). Field order is the comparison order of `changed`.",
+      "properties": {
+        "base": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BaseIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The base of an adapter or merge; null otherwise"
+        },
+        "commits_since_load": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Weight commits applied since the load (a live-edited run); null reads as 0",
+          "title": "Commits Since Load"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "bfloat16",
+                "float16",
+                "float32"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The dtype the load used (the shared rule, not a literal)",
+          "title": "Dtype"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "hub",
+                "checkpoint",
+                "adapter",
+                "merge",
+                "miserver_resident"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the weights came from: a plain Hub load, a miForge checkpoint, adapter or merge, or a run attached to miServer. Null with `unrecorded.origin` (for example `instantiated`)",
+          "title": "Origin"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "enum": [
+                "FP16",
+                "BF16",
+                "FP32",
+                "Q8",
+                "Q4",
+                "Q2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The quantization the weights were loaded at",
+          "title": "Quantization"
+        },
+        "repo_id": {
+          "description": "Repository id the weights were loaded by",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The commit the loader resolved, or null (reason in `unrecorded`)",
+          "title": "Revision"
+        },
+        "unrecorded": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "field -> why it is null, for each field that applies and could not be read (`base` is null without a reason on a plain load: it does not apply)",
+          "title": "Unrecorded",
+          "type": "object"
+        },
+        "weights_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 of the weights, for a miForge artifact; null for a Hub load (`unrecorded.weights_sha256 = hub_identified_by_revision`)",
+          "title": "Weights Sha256"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision",
+        "quantization",
+        "dtype",
+        "origin",
+        "weights_sha256",
+        "base",
+        "commits_since_load",
+        "unrecorded"
+      ],
+      "title": "WeightsIdentity",
+      "type": "object"
+    }
+  },
+  "$id": "https://hitsai.net/schemas/miworkbench-jlens-handoff-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "anyOf": [
+    {
+      "$ref": "#/$defs/JLensHandoff"
+    },
+    {
+      "$ref": "#/$defs/InterventionProfile"
+    }
+  ],
+  "description": "What miWorkbench hands miServer for a J-Lens: kinds miworkbench.jlens-handoff/v1 and miworkbench.jlens-intervention-profile/v1 (ENH-016 051). The four shipped J-space kinds are embedded unchanged from jspace-contracts-v1.json; WeightsIdentity is model-weights-identity-cases.json's. Beyond this structure a document must meet x-rules (rule ids shared with jlens-handoff-cases.json). An override record travels for display only: it authorizes nothing in miServer. Generated from backend/src/schemas/jlens_handoff.py; do not edit.",
+  "title": "miWorkbench J-Lens handoff v1",
+  "x-calibration-scopes": [
+    "all",
+    "prompt",
+    "response",
+    "last_user"
+  ],
+  "x-digests": "Two digests. A field named lens_sha256 is miWorkbench's LOCAL lens file digest. The bytes miServer mounts are always named shipped_lens_sha256 (lens.publication.shipped_lens_sha256; the shipped_lens_sha256 of scoring and profile lens refs); miServer verifies a mounted file against shipped_lens_sha256, never against lens_sha256. The handoff's gate is the 050 GateBlock as stamped on results: its bound digest is TOP-LEVEL gate.lens_sha256.",
+  "x-direction-bases": {
+    "jacobian_pullback": "m as above; v_L = J_L^T m / ||J_L^T m||, float32, with J_L the lens's fitted matrix at layer L (the readout's pull-back); exactly one vector per layer, in `layers` order. miServer recomputes it from the mounted lens whose digest the profile names, and refuses JLENS_NOT_MOUNTED when that lens is not mounted.",
+    "unembedding_row_mean_unit": "m = mean over the token's piece ids of W_U[id] (the served model's unembedding rows), v = m / ||m||, float32; the SAME v at every layer listed (one shared vector, or one identical vector per layer). miServer recomputes it from the served unembedding."
+  },
+  "x-lens-gate-mapping": {
+    "go": "go",
+    "go_at_larger_scale": "go_at_larger_scale",
+    "no gate": "ungated",
+    "no_go": "no_go",
+    "none": "ungated",
+    "stale": "ungated"
+  },
+  "x-rules": {
+    "R1": "an open gate (state go or go_at_larger_scale, applies, identity_check match) or an override record is present",
+    "R2": "a present gate has decision; lens_gate is the gate's state mapped by x-lens-gate-mapping (no gate: ungated)",
+    "R3": "gate.lens_sha256 (top level of the 050 GateBlock) and lens.publication.local_lens_sha256 equal lens.lens_sha256",
+    "R4": "override.lens_sha256 equals lens.lens_sha256",
+    "R5": "profiles name this lens (slug, lens_sha256, shipped_lens_sha256) and carry direction_tolerance; every (token, layer) of a profile has a vector; each vector's sha256 matches its bytes (float32, little-endian, row-major) and its byte length matches its shape; a jacobian_pullback direction has len(vectors) == len(layers); an unembedding_row_mean_unit direction has 1 or len(layers) vectors; all directions of a profile share one positions value; a clamp profile carries clamp with clamp_basis and values",
+    "R6": "every watchlist has a complete scoring block: a registered definition_id, window_aggregation in {mean, max} equal to calibration.window_aggregation, calibration.scope, test_vectors.tolerance > 0, and a lens ref naming this lens",
+    "R7": "concepts are addressed by concept_index; indices are unique and contiguous from 0 per watchlist, and every test-vector expected entry names one of them"
+  },
+  "x-scoring-definitions": {
+    "jlens.concept_minus_mean_control_logit/1": "Per position t and watched layer L (0-based block index): the lens logit of a token is W_U[first_piece] . (J_L h_L[t]), the unembedding row of the token's FIRST piece id dotted with the residual h_L[t] transported through the lens matrix J_L (J_L @ h), in float32, with NO final norm. score[t, c] = mean over L of (logit_L[t, concept c] - mean over control tokens k of logit_L[t, k]). The definition is per position; the aggregation over a window's positions is the watchlist's window_aggregation."
+  },
+  "x-vector-encoding": "A vector is float32, little-endian, row-major, shape [d_model], base64 in data_b64; sha256 is the SHA-256 of the raw bytes. A consumer's recomputed vector must reach direction_tolerance (cosine, default 0.9999) against it.",
+  "x-window-aggregations": {
+    "max": "the maximum of the per-position scores over the window's positions",
+    "mean": "the arithmetic mean of the per-position scores over the window's positions (float32)"
+  }
+}
