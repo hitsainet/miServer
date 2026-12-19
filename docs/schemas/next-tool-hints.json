@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "next_tools": [
+    "miserver_activate_jlens_profile",
+    "miserver_arm_behaviour",
+    "miserver_arm_probe",
+    "miserver_attach_sae",
+    "miserver_clear_behaviour_rule_signals",
+    "miserver_deactivate_circuit",
+    "miserver_deactivate_cluster",
+    "miserver_deactivate_jlens_profile",
+    "miserver_deactivate_profile",
+    "miserver_delete_probe",
+    "miserver_delete_rule_set",
+    "miserver_disarm_behaviour",
+    "miserver_disarm_watchlist",
+    "miserver_evaluate_rule_set",
+    "miserver_get_approval_status",
+    "miserver_get_probe_limit_recommendation",
+    "miserver_import_jlens_lens",
+    "miserver_list_approvals",
+    "miserver_list_probes",
+    "miserver_list_rule_sets",
+    "miserver_list_rule_validators",
+    "miserver_load_model",
+    "miserver_measure_probe_capacity",
+    "miserver_mount_jlens_lens",
+    "miserver_request_jlens_ungated_override",
+    "miserver_score_probes",
+    "miserver_unmount_jlens_lens",
+    "miserver_validate_rule_set"
+  ]
+}

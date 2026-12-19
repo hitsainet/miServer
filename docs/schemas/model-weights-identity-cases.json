@@ -1,0 +1,900 @@
+{
+  "version": 1,
+  "about": "The weights identity of a J-lens (ENH-016 D9(a), D16) and the comparison cases every app runs through its own comparer, in order: (1) not_checked when the lens records no identity or a lens tier is null (repo_id, origin, dtype, and the tier that identifies the origin's weights: revision for hub, weights_sha256 otherwise; D50); (2) not_checked when the current weights carry unrecorded.origin = 'instantiated'; (3) stale, naming every differing field among repo_id, revision, quantization, dtype, origin, weights_sha256, base, commits_since_load (a null commits_since_load reads as 0; quantization compares by class: FP16, BF16, FP32 and a null whose unrecorded.quantization is 'unquantized' (weights at rest, as miForge records them) are one class, 'unquantized'; Q8, Q4, Q2 and any other null compare as themselves; dtype names precision); (4) else match. Producer: miWorkbench (backend/src/services/jlens_identity_cases.py, generated); consumers vendor it byte-identical.",
+  "$defs": {
+    "BaseIdentity": {
+      "additionalProperties": false,
+      "description": "The base an adapter or merge was made on.",
+      "properties": {
+        "repo_id": {
+          "description": "The base model's repository id",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The base's resolved commit, or null when not recorded",
+          "title": "Revision"
+        },
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 of the base's manifest, or null (a Hub base)",
+          "title": "Manifest Sha256"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision",
+        "manifest_sha256"
+      ],
+      "title": "BaseIdentity",
+      "type": "object"
+    },
+    "WeightsIdentity": {
+      "additionalProperties": false,
+      "description": "Which weights a lens was fitted on, or which weights are loaded now (ENH-016 D9(a), D16).\n\nEvery field is required and may be null; a null names its reason in `unrecorded`, and nothing is defaulted\n(050 FR-050.20). Field order is the comparison order of `changed`.",
+      "properties": {
+        "repo_id": {
+          "description": "Repository id the weights were loaded by",
+          "title": "Repo Id",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{40}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The commit the loader resolved, or null (reason in `unrecorded`)",
+          "title": "Revision"
+        },
+        "quantization": {
+          "anyOf": [
+            {
+              "enum": [
+                "FP16",
+                "BF16",
+                "FP32",
+                "Q8",
+                "Q4",
+                "Q2"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The quantization the weights were loaded at",
+          "title": "Quantization"
+        },
+        "dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "bfloat16",
+                "float16",
+                "float32"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The dtype the load used (the shared rule, not a literal)",
+          "title": "Dtype"
+        },
+        "origin": {
+          "anyOf": [
+            {
+              "enum": [
+                "hub",
+                "checkpoint",
+                "adapter",
+                "merge",
+                "miserver_resident"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Where the weights came from: a plain Hub load, a miForge checkpoint, adapter or merge, or a run attached to miServer. Null with `unrecorded.origin` (for example `instantiated`)",
+          "title": "Origin"
+        },
+        "weights_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "SHA-256 of the weights, for a miForge artifact; null for a Hub load (`unrecorded.weights_sha256 = hub_identified_by_revision`)",
+          "title": "Weights Sha256"
+        },
+        "base": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/BaseIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The base of an adapter or merge; null otherwise"
+        },
+        "commits_since_load": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Weight commits applied since the load (a live-edited run); null reads as 0",
+          "title": "Commits Since Load"
+        },
+        "unrecorded": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "field -> why it is null, for each field that applies and could not be read (`base` is null without a reason on a plain load: it does not apply)",
+          "title": "Unrecorded",
+          "type": "object"
+        }
+      },
+      "required": [
+        "repo_id",
+        "revision",
+        "quantization",
+        "dtype",
+        "origin",
+        "weights_sha256",
+        "base",
+        "commits_since_load",
+        "unrecorded"
+      ],
+      "title": "WeightsIdentity",
+      "type": "object"
+    }
+  },
+  "cases": [
+    {
+      "name": "hub_equal",
+      "about": "the lens's Hub identity equals the loaded one",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "match",
+        "changed": []
+      }
+    },
+    {
+      "name": "revision_differs",
+      "about": "the model was re-downloaded at another commit",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "revision"
+        ]
+      }
+    },
+    {
+      "name": "dtype_differs",
+      "about": "the same commit loaded at another dtype",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "float16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "dtype"
+        ]
+      }
+    },
+    {
+      "name": "quantization_differs",
+      "about": "the same commit loaded at another quantization",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "Q4",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "quantization"
+        ]
+      }
+    },
+    {
+      "name": "origin_differs",
+      "about": "everything equal but where the weights came from",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "origin"
+        ]
+      }
+    },
+    {
+      "name": "weights_sha256_alone_differs",
+      "about": "two miForge checkpoints that differ only in their weights",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "weights_sha256"
+        ]
+      }
+    },
+    {
+      "name": "lens_identity_absent",
+      "about": "a lens fitted before identities were recorded (D50)",
+      "lens": null,
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "not_checked",
+        "changed": []
+      }
+    },
+    {
+      "name": "lens_revision_unrecorded",
+      "about": "a Hub lens whose revision was not recorded: its identifying tier is a hole",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "ambiguous_snapshots",
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "not_checked",
+        "changed": []
+      }
+    },
+    {
+      "name": "lens_dtype_unrecorded",
+      "about": "a lens whose dtype was not recorded",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": null,
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "dtype": "config_unreadable",
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "not_checked",
+        "changed": []
+      }
+    },
+    {
+      "name": "flat_download_current",
+      "about": "the lens recorded a revision; the weights now loaded are a flat download that records none (PD-050-6)",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "flat_download",
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "revision"
+        ]
+      }
+    },
+    {
+      "name": "instantiated_current",
+      "about": "miServer weights made in process: nothing identifies them (R9, rule 2)",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": null,
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "origin": "instantiated",
+          "revision": "instantiated",
+          "weights_sha256": "instantiated"
+        }
+      },
+      "expected": {
+        "check": "not_checked",
+        "changed": []
+      }
+    },
+    {
+      "name": "instantiated_current_with_recorded_revision",
+      "about": "the same in-process weights, their config's revision recorded and equal to the lens's: still not checked (rule 2 precedes rule 3)",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": null,
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "origin": "instantiated",
+          "weights_sha256": "instantiated"
+        }
+      },
+      "expected": {
+        "check": "not_checked",
+        "changed": []
+      }
+    },
+    {
+      "name": "commits_since_load_differs",
+      "about": "a lens fitted at zero commits against a run with three commits applied",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 3,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "commits_since_load"
+        ]
+      }
+    },
+    {
+      "name": "commits_since_load_null_reads_zero",
+      "about": "a null count reads as zero",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": null,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "match",
+        "changed": []
+      }
+    },
+    {
+      "name": "adapter_base_differs",
+      "about": "one adapter's weights on two different bases",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "adapter",
+        "weights_sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "base": {
+          "repo_id": "example-org/example-model",
+          "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "manifest_sha256": null
+        },
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "adapter",
+        "weights_sha256": "c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3",
+        "base": {
+          "repo_id": "example-org/example-model",
+          "revision": null,
+          "manifest_sha256": "e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5"
+        },
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "base"
+        ]
+      }
+    },
+    {
+      "name": "miforge_checkpoint_against_base_lens",
+      "about": "miForge's golden checkpoint (024 FR-024.4, verbatim) named as the model under its base's Hub lens (BR-108): stale. Its quantization is not named: weights at rest and an FP16 load are both unquantized",
+      "lens": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": "f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": null,
+        "quantization": null,
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "e9ee2cd57b0d470609ba36606184088c7df9f437b2be6d3011f0678e042ea2c1",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "quantization": "unquantized",
+          "revision": "revision_unrecorded"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "revision",
+          "origin",
+          "weights_sha256"
+        ]
+      }
+    },
+    {
+      "name": "miforge_checkpoint_loaded_unquantized",
+      "about": "a lens fitted on miForge's golden checkpoint at rest; miServer serves the same weights at a full-precision load (quantization FP16, dtype bfloat16): match",
+      "lens": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": null,
+        "quantization": null,
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "e9ee2cd57b0d470609ba36606184088c7df9f437b2be6d3011f0678e042ea2c1",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "quantization": "unquantized",
+          "revision": "revision_unrecorded"
+        }
+      },
+      "current": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": null,
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "e9ee2cd57b0d470609ba36606184088c7df9f437b2be6d3011f0678e042ea2c1",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "expected": {
+        "check": "match",
+        "changed": []
+      }
+    },
+    {
+      "name": "miforge_checkpoint_loaded_quantized",
+      "about": "the same lens; miServer serves the checkpoint at Q4: stale",
+      "lens": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": null,
+        "quantization": null,
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "e9ee2cd57b0d470609ba36606184088c7df9f437b2be6d3011f0678e042ea2c1",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "quantization": "unquantized",
+          "revision": "revision_unrecorded"
+        }
+      },
+      "current": {
+        "repo_id": "miforge-fixtures/tiny-llama",
+        "revision": null,
+        "quantization": "Q4",
+        "dtype": "bfloat16",
+        "origin": "checkpoint",
+        "weights_sha256": "e9ee2cd57b0d470609ba36606184088c7df9f437b2be6d3011f0678e042ea2c1",
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "revision": "revision_unrecorded"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "quantization"
+        ]
+      }
+    },
+    {
+      "name": "full_precision_loads_compare_alike",
+      "about": "the same commit loaded FP32 instead of FP16 with the dtype unchanged: quantization is not named (dtype names precision)",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP32",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "match",
+        "changed": []
+      }
+    },
+    {
+      "name": "quantization_unrecorded_is_stale",
+      "about": "a load that recorded no quantization, without the reason 'unquantized': unknown, so stale against a recorded value",
+      "lens": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": "FP16",
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "current": {
+        "repo_id": "example-org/example-model",
+        "revision": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+        "quantization": null,
+        "dtype": "bfloat16",
+        "origin": "hub",
+        "weights_sha256": null,
+        "base": null,
+        "commits_since_load": 0,
+        "unrecorded": {
+          "quantization": "model_row_records_none",
+          "weights_sha256": "hub_identified_by_revision"
+        }
+      },
+      "expected": {
+        "check": "stale",
+        "changed": [
+          "quantization"
+        ]
+      }
+    }
+  ]
+}
