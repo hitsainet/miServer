@@ -1,0 +1,33 @@
+name: Manual build
+
+# ENH014-MANUAL-CI (operator, 2026-11-30): the manual builds on EVERY push to main and every pull request, with no
+# paths filter, and the gates that publish (sync-to-clean, sync-main-to-gitops-pilot) require this workflow, so a
+# broken manual stops the push before the mirror's deploy-manual.yml runs (the PW1-S-b review's F9: an MDX tag in
+# circuits.md passed private CI, which built the manual on pull requests only). Replaces manual-pr-build.yml (train S-7).
+# Pinned by tests/unit/test_private_ci_trust.py::test_the_manual_builds_on_every_push_and_pr.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build the manual
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: manual/package-lock.json
+      - name: Install dependencies
+        working-directory: manual
+        run: npm ci
+      - name: Build Docusaurus site
+        working-directory: manual
+        run: npm run build

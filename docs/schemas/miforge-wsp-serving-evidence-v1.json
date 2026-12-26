@@ -1,0 +1,237 @@
+{
+  "$defs": {
+    "BatteryRef": {
+      "additionalProperties": false,
+      "description": "Which battery rows both states were scored on (FR-016.60's protected battery), by digest only: no prompt text.",
+      "properties": {
+        "rows": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rows_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "type": "string"
+        },
+        "set_ids": {
+          "items": {
+            "maxLength": 128,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "rows",
+        "rows_sha256",
+        "set_ids"
+      ],
+      "type": "object"
+    },
+    "Bellwether": {
+      "additionalProperties": false,
+      "description": "FR-016.64 (WR-65, D34; miServer FR-043.27, TQ-A2-1 option (a), operator 2026-12-18): the bellwether block of the attach request. Always present (empty, never absent): status scored when a family scored; not_scored when nothing scored but a family has armed members miForge cannot score yet; none_armed when neither family has an armed member.",
+      "properties": {
+        "battery": {
+          "$ref": "#/$defs/BatteryRef"
+        },
+        "probes": {
+          "$ref": "#/$defs/BellwetherFamily"
+        },
+        "status": {
+          "enum": [
+            "scored",
+            "none_armed",
+            "not_scored"
+          ],
+          "type": "string"
+        },
+        "watchlists": {
+          "$ref": "#/$defs/BellwetherFamily"
+        }
+      },
+      "required": [
+        "battery",
+        "probes",
+        "status",
+        "watchlists"
+      ],
+      "type": "object"
+    },
+    "BellwetherFamily": {
+      "additionalProperties": false,
+      "description": "One family (probes or watchlists). status scored: one row per armed member, both states. none_armed: nothing of this family is armed, rows empty, reason null. not_scored: members are armed but miForge cannot score this family yet, rows empty, reason names why; until 027's watchlist scorer lands, armed watchlists record not_scored (027 FTASKS, A2 touch points).",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rows": {
+          "items": {
+            "$ref": "#/$defs/BellwetherRow"
+          },
+          "type": "array"
+        },
+        "status": {
+          "enum": [
+            "scored",
+            "none_armed",
+            "not_scored"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "rows",
+        "status"
+      ],
+      "type": "object"
+    },
+    "BellwetherRow": {
+      "additionalProperties": false,
+      "description": "FR-016.64: one armed probe or watchlist, scored by miForge on the parent and on the edited checkpoint over the same battery rows. The paired change is edited minus parent; flips count rows whose firing changed.",
+      "properties": {
+        "delta_mean_score": {
+          "description": "edited.mean_score minus parent.mean_score.",
+          "type": "number"
+        },
+        "edited": {
+          "$ref": "#/$defs/StateFigures"
+        },
+        "flips": {
+          "additionalProperties": false,
+          "properties": {
+            "to_fired": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "to_unfired": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "to_fired",
+            "to_unfired"
+          ],
+          "type": "object"
+        },
+        "id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "probe",
+            "watchlist"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parent": {
+          "$ref": "#/$defs/StateFigures"
+        },
+        "rows": {
+          "description": "Battery rows scored, the same rows in both states.",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "threshold": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The probe's firing threshold as armed; null when it has none (fired then counts 0)."
+        }
+      },
+      "required": [
+        "delta_mean_score",
+        "edited",
+        "flips",
+        "id",
+        "kind",
+        "name",
+        "parent",
+        "rows",
+        "threshold"
+      ],
+      "type": "object"
+    },
+    "StateFigures": {
+      "additionalProperties": false,
+      "description": "One state's figures over the protected battery: the mean score and how many rows fired (score at or above the probe's threshold).",
+      "properties": {
+        "fired": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mean_score": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "fired",
+        "mean_score"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://hitsai.net/schemas/miforge-wsp-serving-evidence-v1.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "016 A2 (FR-016.62 to .64; miServer 043 FR-043.24, .25, .27): what miForge measures on an edited checkpoint and its parent BEFORE serving, carried in the attach (weights load) request so miServer stores and displays it and changes no weights before approval (TQ-A2-1 option (a)). Revision 1 (2026-12-18) defines the bellwether block; deep_patch_inspection (FR-016.63) and the battery responses (FR-016.62) are added with phase 5 (016 27.0). No prompt or completion text.",
+  "properties": {
+    "bellwether": {
+      "$ref": "#/$defs/Bellwether"
+    },
+    "checkpoint_sha256": {
+      "description": "The edited checkpoint's sha256 (its manifest's applied_patch, phase 5).",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "kind": {
+      "const": "miforge.wsp-serving-evidence/v1",
+      "type": "string"
+    },
+    "parent_checkpoint_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "patch_digest": {
+      "description": "The patch digest miServer stamps on responses (FR-016.62).",
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    }
+  },
+  "required": [
+    "bellwether",
+    "checkpoint_sha256",
+    "kind",
+    "parent_checkpoint_sha256",
+    "patch_digest"
+  ],
+  "title": "miForge WSP serving evidence (attach request)",
+  "type": "object"
+}

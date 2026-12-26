@@ -1,0 +1,13 @@
+jlens-eval-sets: the six lens-quality evaluation sets of the Jacobian lens reference implementation.
+
+Copyright Anthropic PBC.
+Licensed under the Apache License, Version 2.0 (see LICENSE in this directory).
+
+Source: https://github.com/anthropics/jacobian-lens
+Commit: 581d398613e5602a5af361e1c34d3a92ea82ba8e
+Path:   data/evaluations/ (lens-eval-{association,multihop,multilingual,order-ops,poetry,typo}.json and README.md)
+Fetched: 2026-12-12 from raw.githubusercontent.com at that commit.
+
+The six JSON files and README.md are vendored UNMODIFIED (byte-identical to the source at that commit; their SHA-256
+digests are recorded in MANIFEST.json and pinned by backend/tests/unit/test_jlens_eval_sets.py). LICENSE is the
+repository's own LICENSE file at that commit. NOTICE and MANIFEST.json are miWorkbench's additions.

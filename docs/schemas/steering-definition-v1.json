@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hitsai.net/schemas/steering-definition-v1.json",
+  "title": "miWorkbench Steering Definition v1",
+  "description": "mistudio.steering-definition version 1: an envelope with exactly two top-level keys, schema {kind, schema_version} and definition. No top-level name, kind, version or features. No prompts, no outputs. Generated from backend/src/schemas/steering_documents.py (057, FTDD 4.2); published in push 057-A with no writer (setting steering_v2_export_enabled off until 057-D).",
+  "$ref": "#/$defs/SteeringDefinitionV1",
+  "$defs": {
+    "ModelRefV2": {
+      "additionalProperties": false,
+      "properties": {
+        "hf_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hf Id"
+        },
+        "mistudio_model_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mistudio Model Id"
+        },
+        "load_dtype": {
+          "anyOf": [
+            {
+              "enum": [
+                "float16",
+                "bfloat16",
+                "float32"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Load Dtype"
+        }
+      },
+      "title": "ModelRefV2",
+      "type": "object"
+    },
+    "ProvenanceV2": {
+      "additionalProperties": false,
+      "properties": {
+        "created_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "exported_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Exported At"
+        },
+        "mistudio_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mistudio Version"
+        },
+        "source_note": {
+          "anyOf": [
+            {
+              "maxLength": 500,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Note"
+        }
+      },
+      "title": "ProvenanceV2",
+      "type": "object"
+    },
+    "RelativePush": {
+      "additionalProperties": false,
+      "description": "\u2016dial\u00b7v\u2016 / h_norm_mean, measured by miWorkbench on the unsteered arm (FTDD 4.5). miServer shows it unchanged.",
+      "properties": {
+        "h_norm_mean": {
+          "exclusiveMinimum": 0,
+          "title": "H Norm Mean",
+          "type": "number"
+        },
+        "n_positions": {
+          "minimum": 1,
+          "title": "N Positions",
+          "type": "integer"
+        },
+        "scope": {
+          "enum": [
+            "all",
+            "generated"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "layer": {
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "h_norm_mean",
+        "n_positions",
+        "scope",
+        "layer"
+      ],
+      "title": "RelativePush",
+      "type": "object"
+    },
+    "SAERefV2": {
+      "additionalProperties": false,
+      "properties": {
+        "mistudio_sae_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mistudio Sae Id"
+        },
+        "layer": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Layer"
+        },
+        "hook_type": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hook Type"
+        },
+        "n_features": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Features"
+        },
+        "d_model": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "D Model"
+        },
+        "source_hint": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "e.g. 'hf:repo/path' \u2014 NEVER an absolute local path",
+          "title": "Source Hint"
+        },
+        "weights_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "sha256 (lowercase hex) of the SAE weights file the definition was built on, as the probe definition's `sae.weights_sha256`. Absent = not recorded (an older export, or an SAE with no local copy to hash). A consumer binding an SAE whose weights hash differs is binding a different SAE of the same shape.",
+          "title": "Weights Sha256"
+        }
+      },
+      "title": "SAERefV2",
+      "type": "object"
+    },
+    "SteeringBlock": {
+      "additionalProperties": false,
+      "description": "What a v2 document says about how it steers. Required in all three documents.",
+      "properties": {
+        "scope": {
+          "description": "Positions steered: all, the generated tokens only, or image tokens (reserved for 065; refused until then)",
+          "enum": [
+            "all",
+            "generated",
+            "image_token"
+          ],
+          "title": "Scope",
+          "type": "string"
+        },
+        "strength_unit": {
+          "description": "raw_decoder_absolute: the strength multiplies the decoder row as stored. residual_norm_relative is reserved for 065 and refused",
+          "enum": [
+            "raw_decoder_absolute",
+            "residual_norm_relative"
+          ],
+          "title": "Strength Unit",
+          "type": "string"
+        },
+        "sign_rule": {
+          "const": "mistudio.steering-sign/1",
+          "description": "The sign rule: the strength carries its sign and each member's sign must agree with it",
+          "title": "Sign Rule",
+          "type": "string"
+        },
+        "effective_bound": {
+          "const": 300.0,
+          "description": "A member's |strength| x intensity_range[1] may not exceed this (exactly 300 passes)",
+          "title": "Effective Bound",
+          "type": "number"
+        },
+        "bound_source": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Where the bound comes from: {'kind': 'to_be_measured', 'ref': 'relative-strength-study'}",
+          "title": "Bound Source",
+          "type": "object"
+        },
+        "activation_basis": {
+          "const": "sae_training_normalised",
+          "description": "What max_activation means: the SAE's training-normalised basis",
+          "title": "Activation Basis",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scope",
+        "strength_unit",
+        "sign_rule",
+        "effective_bound",
+        "bound_source",
+        "activation_basis"
+      ],
+      "title": "SteeringBlock",
+      "type": "object"
+    },
+    "SteeringDefinitionBody": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "model": {
+          "$ref": "#/$defs/ModelRefV2"
+        },
+        "sae": {
+          "$ref": "#/$defs/SAERefV2"
+        },
+        "features": {
+          "items": {
+            "$ref": "#/$defs/SteeringFeature"
+          },
+          "minItems": 1,
+          "title": "Features",
+          "type": "array"
+        },
+        "steering": {
+          "$ref": "#/$defs/SteeringBlock"
+        },
+        "controls": {
+          "description": "The control arms run, or []",
+          "items": {
+            "enum": [
+              "random_direction_same_norm",
+              "reversed_direction",
+              "random_subspace_same_norm"
+            ],
+            "type": "string"
+          },
+          "title": "Controls",
+          "type": "array"
+        },
+        "relative_push": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RelativePush"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "provenance": {
+          "$ref": "#/$defs/ProvenanceV2"
+        },
+        "computed_with": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Computed With",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "features",
+        "steering"
+      ],
+      "title": "SteeringDefinitionBody",
+      "type": "object"
+    },
+    "SteeringDefinitionV1": {
+      "additionalProperties": false,
+      "description": "The steering-definition kind (STEERING_DEFINITION_KIND), version 1: exactly `schema` and `definition` (no top-level name).",
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/SteeringSchemaRef"
+        },
+        "definition": {
+          "$ref": "#/$defs/SteeringDefinitionBody"
+        }
+      },
+      "required": [
+        "schema",
+        "definition"
+      ],
+      "title": "SteeringDefinitionV1",
+      "type": "object"
+    },
+    "SteeringFeature": {
+      "additionalProperties": false,
+      "properties": {
+        "layer": {
+          "minimum": 0,
+          "title": "Layer",
+          "type": "integer"
+        },
+        "feature_idx": {
+          "minimum": 0,
+          "title": "Feature Idx",
+          "type": "integer"
+        },
+        "sae_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sae Ref"
+        },
+        "strength": {
+          "title": "Strength",
+          "type": "number"
+        },
+        "sign": {
+          "enum": [
+            1,
+            -1
+          ],
+          "title": "Sign",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "layer",
+        "feature_idx",
+        "strength",
+        "sign"
+      ],
+      "title": "SteeringFeature",
+      "type": "object"
+    },
+    "SteeringSchemaRef": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "const": "mistudio.steering-definition",
+          "title": "Kind",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1",
+          "title": "Schema Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "schema_version"
+      ],
+      "title": "SteeringSchemaRef",
+      "type": "object"
+    }
+  }
+}

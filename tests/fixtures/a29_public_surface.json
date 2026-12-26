@@ -1,0 +1,4607 @@
+{
+ "miserver.ml.model_loader": {
+  "ALL": "str",
+  "ALLOCATOR_OVERHEAD_FRACTION": "float",
+  "ASYNC_LOAD_ENV": "str",
+  "Any": "class",
+  "AutoConfig": "class",
+  "AutoModelForCausalLM": "class",
+  "AutoTokenizer": "class",
+  "BNB_MAX_MEMORY_FACTOR": "float",
+  "BitsAndBytesConfig": "class",
+  "CONTEXT_CEILING_MAX": "int",
+  "Callable": "_CallableType",
+  "CardFit": "class",
+  "ENGINE_LLAMACPP": "str",
+  "ENGINE_TRANSFORMERS": "str",
+  "FIT_REBALANCE_MAX_PASSES": "int",
+  "GGUF_CONTEXT_FROM_FILE": "int",
+  "GGUF_GPU_LAYERS": "int",
+  "GGUF_MIN_CONTEXT": "int",
+  "GgufTensorSplitError": "class",
+  "GpuInfo": "class",
+  "GpuRequest": "_UnionGenericAlias",
+  "InsufficientMemoryError": "class",
+  "Iterable": "_SpecialGenericAlias",
+  "KV_BYTES_PER_ELEMENT": "dict",
+  "KvCacheSpec": "class",
+  "LLAMA_IMPORT_ERROR": "ModuleNotFoundError",
+  "Llama": "NoneType",
+  "LoadedModel": "class",
+  "LoadedModelState": "class",
+  "MEMORY_OVERHEAD_FACTOR": "float",
+  "MODE_CPU": "str",
+  "MODE_SINGLE": "str",
+  "ModelLoadContext": "class",
+  "ModelLoadError": "class",
+  "ModelLoader": "class",
+  "OFF_GPU_LABELS": "tuple",
+  "Optional": "_SpecialForm",
+  "Path": "class",
+  "Placement": "class",
+  "REASON_MOST_FREE": "str",
+  "REASON_NO_GPU": "str",
+  "REASON_NO_SINGLE_CARD": "str",
+  "REASON_REQUESTED": "str",
+  "REASON_REQUESTED_ALL": "str",
+  "ShardRule": "class",
+  "SplitLayout": "class",
+  "SplitNotHonouredError": "class",
+  "TASK_HEADS": "tuple",
+  "TRANSFORMERS_KV_BYTES": "int",
+  "TransformersFit": "class",
+  "UnsupportedQuantizationError": "class",
+  "WorkingMemory": "class",
+  "_GGUF_BASE_OVERHEAD_MB": "int",
+  "_GGUF_RUNTIME_OVERHEAD_MB": "int",
+  "_KV_BYTES_PER_ELEMENT": "dict",
+  "_KV_CACHE_TYPES": "dict",
+  "_POOLING_MEAN": "int",
+  "_SPLIT_MODE_LAYER": "int",
+  "_SPLIT_MODE_NONE": "int",
+  "_STAGE_CHECKPOINT": "str",
+  "_STAGE_ENGINE": "str",
+  "_TASK_HEAD_AUTO_CLASSES": "tuple",
+  "_TORCH_TOUCHED_INDICES": "set",
+  "_VRAM_PLANNING_FRACTION": "float",
+  "_attn_implementation_for": [
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_bitsandbytes_config": [
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "compute_dtype",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_check_split_fit": [
+   [
+    "fit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "plan",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_memory_factor",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_get_auto_model_class": [
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_gguf_device": [
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_gguf_shard_rule": [
+   [
+    "weights_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bytes_per_token",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "n_ctx",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_gguf_tensor_split": [
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "configured",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_is_context_related": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_is_offload_refusal": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_kv_cache_kwargs": [
+   [
+    "kv_type",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "flash_attention",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_log_unverified": [
+   [
+    "stage",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "error",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "unverifiable_event",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "engine_event",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fields",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "_mb_by_device": [
+   [
+    "mapped",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "sizes",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_meta_model": [
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "dtype",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_off_gpu_refusal": [
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "off_gpu",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "device_labels",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "engine_message",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "mapped_mb_by_device",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "before_loading",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_served_attn_implementation": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fallback",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_set_allocator_settings": [
+   [
+    "value",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_split_not_honoured": [
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "unused",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "mapped_mb",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "landed_on",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_transformers_version": [],
+  "admitted_context": [
+   [
+    "spec",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "configured",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "attachable_allocation": [
+   [
+    "gpu_indices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "bnb_quantized_bytes_by_module": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "hf_quantizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "bnb_staging_mb": [
+   [
+    "quantized_bytes",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "checkpoint_is_pre_quantized": [
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "checkpoint_materialised_mb": [
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "checkpoint_quantization_config": [
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "checkpoint_weights_mb": [
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "choose_gpu": [
+   [
+    "required_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "shard",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "configured_expandable_segments": [
+   [
+    "environ",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "cpu_placement": [
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "required_mb",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "dataclass": [
+   [
+    "cls",
+    "POSITIONAL_ONLY",
+    true
+   ],
+   [
+    "init",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "repr",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "eq",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "order",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "unsafe_hash",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "frozen",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "match_args",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "kw_only",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "slots",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "weakref_slot",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "datetime": "class",
+  "decide_transformers_fit": [
+   [
+    "fit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_memory_factor",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "decide_transformers_placement": [
+   [
+    "estimated_memory_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "pre_quantized_max_memory_factor",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "declared_context": [
+   [
+    "path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "field": [
+   [
+    "default",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "default_factory",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "init",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "repr",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "hash",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "compare",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "metadata",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "kw_only",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "find_gpu": [
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "free_mb_by_index": [
+   [
+    "indices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "gguf_kv_bytes_per_token": [
+   [
+    "path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kv_cache_type",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "gguf_kv_geometry": [
+   [
+    "path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "gpu_indices_of": [
+   [
+    "labels",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "kv_aware_shard_rule": [
+   [
+    "fit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_memory_factor",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "lowered_mb",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "kv_bytes_for": [
+   [
+    "load_dtype",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "kv_cache_spec": [
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kv_bytes",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "list_gpus": [],
+  "llama_cpp_module": "NoneType",
+  "llama_supports_gpu_offload": "NoneType",
+  "llama_unavailable_message": [
+   [
+    "error",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "load_gguf_model": [
+   [
+    "model_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gguf_file",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpu",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "context_ceiling",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "ceiling_source",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "logger": "BoundLoggerLazyProxy",
+  "memory_used_by_device": [
+   [
+    "before",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "after",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "indices",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "model_can_generate": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "model_device_labels": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "model_input_device": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "parse_gguf_tensor_split": [
+   [
+    "value",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "parse_gpu_request": [
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "per_card_fit_refusal": [
+   [
+    "fit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "cards",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "detail",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "off_gpu_mb",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "mapped_mb_by_device",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "plan_gguf_placement": [
+   [
+    "weights_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bytes_per_token",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "target_ctx",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "plan_shard": [
+   [
+    "inventory",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rule",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "required_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "every_card",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "plan_transformers_load": [
+   [
+    "estimated_memory_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpus",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "pre_quantized_max_memory_factor": [
+   [
+    "quantization_config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "predicted_max_context": [
+   [
+    "path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kv_cache_type",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "free_vram_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "weights_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bytes_per_token",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "n_cards",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "fixed_mb",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "compute_bytes_per_token",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "preflight_split": [
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "quant_label_from_path": [
+   [
+    "path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "refuse_cards_left_out_of_all": [
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inventory",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rule",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "refuse_unsupported_quantization": [
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "estimated_memory_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "replace": [
+   [
+    "obj",
+    "POSITIONAL_ONLY",
+    false
+   ],
+   [
+    "changes",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "reported_free_mb_by_index": [
+   [
+    "indices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "resolve_for_config": [
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "rule_quantization": [
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "shard_refusal": [
+   [
+    "placement",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "need_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "detail",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "size_working_memory": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "layer_names",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "architecture",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "split_max_memory_factor": [
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "pre_quantized_factor",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "torch_touched_indices": [],
+  "transformers_estimate_mb": [
+   [
+    "row_estimate_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "pre_quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "transformers_fit": [
+   [
+    "cache_path",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "quantization",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "is_pre_quantized",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "trust_remote_code",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "transformers_shard_rule": [
+   [
+    "need_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bitsandbytes",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "max_memory_factor",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ]
+ },
+ "miserver.services.inference_service": {
+  "AdmissionAborted": "class",
+  "Any": "class",
+  "AsyncGenerator": "_SpecialGenericAlias",
+  "AsyncIterator": "_SpecialGenericAlias",
+  "BATCH_ROW": "ContextVar",
+  "BlockingPull": "class",
+  "Callable": "_CallableType",
+  "CbmMixin": "class",
+  "ChatCompletionChoice": "class",
+  "ChatCompletionChunk": "class",
+  "ChatCompletionChunkChoice": "class",
+  "ChatCompletionChunkDelta": "class",
+  "ChatCompletionRequest": "class",
+  "ChatCompletionResponse": "class",
+  "ChatLogprobAlternative": "class",
+  "ChatLogprobToken": "class",
+  "ChatLogprobs": "class",
+  "ChatMessage": "class",
+  "ChatUsage": "class",
+  "ClientWatch": "class",
+  "CompiledConstraint": "class",
+  "CompletionLogprobs": "class",
+  "CompletionTokensDetails": "class",
+  "ContextLengthExceededError": "class",
+  "DEFAULT_MAX_TOKENS": "int",
+  "EmbeddingData": "class",
+  "EmbeddingInputTooLongError": "class",
+  "EmbeddingOptions": "class",
+  "EmbeddingRequest": "class",
+  "EmbeddingResponse": "class",
+  "EmbeddingVectorInvalidError": "class",
+  "EmbeddingsMixin": "class",
+  "EngineUnsupportedError": "class",
+  "Event": "class",
+  "ExecutionFacts": "class",
+  "FieldNotHonouredError": "class",
+  "GenerationAbandoned": "class",
+  "GenerationAbandonedError": "class",
+  "GenerationConfig": "class",
+  "GenerationOutOfMemoryError": "class",
+  "GenerationStop": "class",
+  "GrammarCache": "class",
+  "InferenceService": "class",
+  "InvalidScoringRequestError": "class",
+  "Iterator": "_SpecialGenericAlias",
+  "JsonConstraintProcessor": "class",
+  "LlamaCppMixin": "class",
+  "LoadedModelInfo": "class",
+  "LoadedModelState": "class",
+  "MiServerError": "class",
+  "ModelBusyError": "class",
+  "ModelNotFoundError": "class",
+  "NoChatTemplateError": "class",
+  "NonFiniteEmbeddingError": "class",
+  "ORIGIN_ADAPTER": "str",
+  "Optional": "_SpecialForm",
+  "PackedScore": "class",
+  "ProbeSensingMixin": "class",
+  "RequestQueue": "class",
+  "ResponseFormatUnsupportedError": "class",
+  "SCORING_EXECUTION": "ExecutionFacts",
+  "SEED_SCOPE_BATCH_SHAPE": "str",
+  "SEED_SCOPE_BEST_EFFORT": "str",
+  "SEED_SCOPE_REQUEST": "str",
+  "ScoreSpec": "class",
+  "ScoringMixin": "class",
+  "ScoringNumericalError": "class",
+  "ScoringPrecisionUnavailableError": "class",
+  "SensingRequestContext": "class",
+  "ServedModel": "class",
+  "SteeringMixin": "class",
+  "StreamingReasoningSplitter": "class",
+  "THINK_OPEN": "str",
+  "TYPE_CHECKING": "bool",
+  "TextCompletionChoice": "class",
+  "TextCompletionRequest": "class",
+  "TextCompletionResponse": "class",
+  "Thread": "class",
+  "ToolCallStreamFilter": "class",
+  "ToolPlan": "class",
+  "TypeVar": "class",
+  "Union": "_SpecialForm",
+  "Usage": "class",
+  "WeightsTornError": "class",
+  "_CIRCUIT_APPLY_FAILED": "ContextVar",
+  "_MEMO_UNSET": "object",
+  "_PROBE_REQUEST_ID": "ContextVar",
+  "_PROBE_VERDICTS": "ContextVar",
+  "_REQUEST_OUTCOME": "ContextVar",
+  "_REQUEST_STEERING": "ContextVar",
+  "_SERVED_MODEL": "ContextVar",
+  "_SLOT_OWNER": "ContextVar",
+  "_STEERING_CIRCUIT_MEMO": "ContextVar",
+  "_STEERING_REPORT": "ContextVar",
+  "_STOPPED_BY_TIME": "str",
+  "_T": "TypeVar",
+  "_attention_mask_of": [
+   [
+    "encoded",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_commits_since": [
+   [
+    "identity",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_completion_as_chat": [
+   [
+    "raw",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_completion_chunks_as_chat": [
+   [
+    "stream",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_constraint_type": [
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_draft_torch_dtype": [
+   [
+    "draft_model_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_encode_embedding": [
+   [
+    "vector",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "encoding_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_first_reply": [
+   [
+    "choices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_generation_oom_error": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generation_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_jlens_needs_position_scope": [],
+  "_make_event_stopping_criteria": [
+   [
+    "event",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_make_id_capture_criteria": [],
+  "_probe_record_done": [
+   [
+    "task",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_release_cached_gpu_memory": [
+   [
+    "indices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_release_generation_memory": [],
+  "_render_chat_template": [
+   [
+    "template",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bos",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "eos",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "_request_extra_messages": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_request_has_tools": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_request_n": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_request_seed": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_return_cached_draft_memory": [],
+  "_scoring_oom_error": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inputs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_seed_kwargs": [
+   [
+    "gen_config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_served_max_context": [
+   [
+    "config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_stream_error_event": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_verdict_payload": [
+   [
+    "verdict",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "aiter_blocking": [
+   [
+    "iterable",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "asynccontextmanager": [
+   [
+    "func",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "carries_tool_history": [
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "circuit_apply_failed": [],
+  "completions_carry": [
+   [
+    "llama",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "criteria",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "constrained_header": [
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "constrains_a_document": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "current_served_model": [],
+  "current_served_name": [],
+  "dataclass": [
+   [
+    "cls",
+    "POSITIONAL_ONLY",
+    true
+   ],
+   [
+    "init",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "repr",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "eq",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "order",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "unsafe_hash",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "frozen",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "match_args",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "kw_only",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "slots",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "weakref_slot",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "datetime": "class",
+  "encode_prompt": [
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rendered_chat",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "add_special_tokens",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "kwargs",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "encode_rendered_chat": [
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kwargs",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "encode_rendered_chats": [
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "texts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kwargs",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "finalize_vector": [
+   [
+    "vec",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "normalize",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "get_logger": [
+   [
+    "name",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "get_probe_verdicts": [],
+  "get_request_outcome": [],
+  "get_request_steering": [],
+  "get_steering_report": [],
+  "is_empty_inline_set": [
+   [
+    "value",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "llamacpp_completion_prompt": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "bos",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "llamacpp_renders_template_itself": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "logger": "BoundLoggerLazyProxy",
+  "note_circuit_apply_failed": [],
+  "note_request_outcome": [
+   [
+    "values",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "note_request_steering": [
+   [
+    "record",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "parse_tool_calls": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "plan",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "plan_tools": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "pool_hidden": [
+   [
+    "hidden",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "attention_mask",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "mode",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "prefill_token_count": [
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "plan",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "renders_tools": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "requested_model_name": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "requested_model_not_found": [
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "available",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "reset_probe_verdicts": [],
+  "reset_request_outcome": [],
+  "reset_steering_memo": [],
+  "run_in_thread": [
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fn",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "args",
+    "VAR_POSITIONAL",
+    false
+   ]
+  ],
+  "schema_name": [
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "schema_of": [
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "seeded_rng": [
+   [
+    "seed",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "served_model_header_value": [
+   [
+    "served",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "set_probe_verdicts": [
+   [
+    "verdicts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "set_steering_report": [
+   [
+    "report",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "snapshot_served_model": [
+   [
+    "loaded",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "split_reasoning": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt_opened_think",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "stop_token_ids": [
+   [
+    "model",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tokenizer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "stream_deltas": [
+   [
+    "tool_calls",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "structured_field_string": [
+   [
+    "value",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "template_messages": [
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "validate_output": [
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "watch_client": [
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ]
+ },
+ "miserver.services.inference_service:InferenceService": {
+  "EMBEDDING_MAX_LISTED": "int",
+  "MAX_BATCH_ROWS": "int",
+  "_abandoned": [
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "endpoint",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "engine",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "request_id",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "stream",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_activations_begin": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "n_prompt",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "read_point",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_activations_close": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "capture",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_activations_finish": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "capture",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "full_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_active_full_circuit": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_admit": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "raise_refusal",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "background",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "requested_model",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_ambient_counts": [
+   [
+    "sae",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "hits",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_any_layer_composed": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_apply_explicit_unsteered": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_apply_inline_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "steering",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_apply_request_circuit_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "intensity_raw",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_apply_request_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "profile_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "intensity_raw",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_apply_stop_sequences": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "stop_sequences",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_armed_sensing_sae": [],
+  "_assistant_message": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_attach_probe_meta": [
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_build_generate_kwargs": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gen_config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inputs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_capture_served_model": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_carry_abandonment": [
+   [
+    "generate_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_cbm_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_cbm_route_kwargs": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_cbm_stream_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_cbm_text_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_chat_prompt": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_chat_reply": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "constraint",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "plan",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_chat_scoring_response": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "scored",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "extension_out",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_chat_scoring_texts": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "conversations",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_check_context_length": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt_tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_new_tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_check_embedding_lengths": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "counts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "limit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "param_for_string",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "_chunk_batch_for_memory": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_new_tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_circuit_definition": [
+   [
+    "circuit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_circuit_sensing_begin": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_circuit_sensing_layer_saes": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_close_request_captures": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_compile_constraint": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_create_batched_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_current_steering_epoch": [],
+  "_describe_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "snapshot",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "record",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "epoch_at_admission",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "engine",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "request_id",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_determine_finish_reason": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generated_token_count",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_new_tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "last_token_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_dispatch_request_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_draft_device": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_embed_inputs": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "texts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "options",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "param_for_string",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_embed_requests_packed": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requests",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_rows",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "max_tokens",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_embedding_limit": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_embedding_response": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "vectors",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "counts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_embedding_vector_invalid": [
+   [
+    "index",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "param_for_string",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "_engine_is_llamacpp": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_finish_constrained": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "constraint",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generated_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_finish_llamacpp_constrained": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "finish_reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_finish_request_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "saved",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_format_chat_messages": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "template_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "tools",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_generate_batch_chunk": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gen_config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "completion_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "chunk_start",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_generate_in_thread": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generation_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "errors",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "seed",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "capture_owner",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_generate_sync": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generation_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "seed",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_get_attached_sae": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_get_draft_model": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_get_input_device": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_grammar_cache": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_has_steering_override": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_hidden_states_forward": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inputs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_intensity_range_of": [
+   [
+    "profile",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_invalidate_draft_state": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_is_monitoring_enabled": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_is_sae_attached": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_kv_fits": [
+   [
+    "need_mb",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gpu_indices",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "shares",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_llamacpp_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_llamacpp_continuation_prompt": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_embeddings": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_grammar": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "response_format",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_grammar_parses": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "grammar",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_messages": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_params": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "gen_config",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_prompt_tokens": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_stream_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_llamacpp_stream_completion_tokens": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "text",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "chunk_count",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_sync": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "params",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_llamacpp_text_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_llamacpp_tool_message": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "run",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "result",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_llamacpp_tool_run": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "document_grammar",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_llamacpp_tool_sync": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generation",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_loaded_gpu_indices": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_log_constrained": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "constraint",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "finish",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_log_llamacpp_tool_run": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "run",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "result",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "stop",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_logits_width": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_model": "property",
+  "_next_token_logits": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inputs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_note_steering_record": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "kind",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fields",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "_notify_circuit_sensing": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "layer_saes",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "full_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_notify_monitoring": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_notify_sensing": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "sensing_ctx",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "full_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_packed_next_token_logits": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rows",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_packed_pooled_hidden": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rows",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "modes",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_plan_effective_intensity": [
+   [
+    "cls",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "raw",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "profile",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "explicit",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "steering_enabled",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "has_live_values",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "_probe_begin": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "execution",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_probe_begin_detached": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "execution",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_probe_finish": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "served_ids",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_probe_mark_interrupted": [
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "verdicts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_mark_not_scored": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "reason",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_mark_speculative": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_note_last_user_span": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "messages",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "served_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "template_kwargs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "tool_plan",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_probe_note_prompt_length": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "n_prompt_tokens",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_note_special_positions": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "served_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_note_template_prefix": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "served_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_probe_publish_results": [
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "verdicts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "evaluation_ms",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_probe_record": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "verdicts",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "full_ids",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "detached",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "reply_text",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "n_choices",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_probe_record_tasks": "set",
+  "_probe_request_id": [],
+  "_probe_stream_chunk": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "verdicts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "completion_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "created",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "results",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_project_kv_bytes": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "rows",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "total_len",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_prompt_opened_think": [
+   [
+    "prompt",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_publish_scoring_steering_report": [],
+  "_record_probe_shielded": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "args",
+    "VAR_POSITIONAL",
+    false
+   ],
+   [
+    "kwargs",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "_refuse_llamacpp_steering": [
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_refuse_max_time_off_llamacpp": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "endpoint",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_refuse_on_llamacpp": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "what",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_refuse_unsupported_llamacpp_request": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "streaming",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_release_draft_model": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_release_idle_cache": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "generation",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_report_unrecorded_path": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "entry_epoch",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "engine",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "request_id",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "_requested_model_refusal": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "requested",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_resolve_active_circuit_intensity": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "raw",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_resolve_circuit_intensity": [
+   [
+    "cls",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "raw",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "circuit",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_resolve_intensity": [
+   [
+    "cls",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "raw",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "profile",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_response_model_name": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_restore_request_profile": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "saved",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_rules_finish": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "context",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "reply_text",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_save_entries": [
+   [
+    "entries",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_schedule_idle_cache_release": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_score_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_score_prompts": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "texts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "add_special_tokens",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "rendered_chat",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "allowed",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "temperature",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "top_k",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "label",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "activations_request",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "extension_out",
+    "KEYWORD_ONLY",
+    true
+   ],
+   [
+    "pack_size",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_score_prompts_float32": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "texts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "add_special_tokens",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "allowed",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "temperature",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "top_k",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "label",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_score_specs_packed": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "specs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "max_rows",
+    "KEYWORD_ONLY",
+    false
+   ],
+   [
+    "max_tokens",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "_score_text_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_scores_from_logits": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "logits",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "spec",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "scorer",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_seed_scope": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "base",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_select_inline_entry": [
+   [
+    "steering",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "entries",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_sensing_begin": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_sensing_mark_history": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "sensing_ctx",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt_ids",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_serial_chat_fallback": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "conversations",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "completion_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "created",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_several_circuits_serving": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_slice_generated": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "sequence",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt_len",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_spawn_probe_record": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "args",
+    "VAR_POSITIONAL",
+    false
+   ],
+   [
+    "kwargs",
+    "VAR_KEYWORD",
+    false
+   ]
+  ],
+  "_spawn_tracked": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "coro",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_sse": [
+   [
+    "chunk",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_steering_circuit": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_steering_circuit_uncached": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_steering_stream_chunk": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "report",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "completion_id",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "created",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "model_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_stream_usage": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "id_capture",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompt_len",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "chunk_count",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_text_scoring_response": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "prompts",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "scored",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "extension_out",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_tokenizer": "property",
+  "_translate_llamacpp_error": [
+   [
+    "exc",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_unloading_refusal": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_unsteered": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_unsteered_call": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fn",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_unsteered_next_token_logits": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "inputs",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_use_cbm": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_use_cbm_for_request": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "temperature",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "top_p",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "has_steering_override",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "n",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "seeded",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "constrained",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "penalised",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "wants_activations",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ],
+   [
+    "has_tools",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "_validate_inline_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "steering",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "_weights_refusal": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "active_circuit_rung": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "backend_name": "property",
+  "cbm_enabled": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "check_inline_steering": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "check_stream_admission": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "count_prompt_tokens": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "chat",
+    "KEYWORD_ONLY",
+    false
+   ]
+  ],
+  "create_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "create_embeddings": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "create_text_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "drain_probe_records": [
+   [
+    "cls",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "timeout",
+    "POSITIONAL_OR_KEYWORD",
+    true
+   ]
+  ],
+  "ensure_profile_exists": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "profile_name",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "get_backend_info": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "get_loaded_model_info": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "hold_admission": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "invalidate_request_caches": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "is_model_loaded": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "loaded_model": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "on_model_loaded": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "on_model_unloading": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "refuse_if_unloading": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "refuse_if_weights_torn": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "register_cache_invalidator": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fn",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "request_queue": "property",
+  "resolve_request_intensity": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "ensure_named_profile",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ],
+  "run_model_work": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "fn",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "seed_scope_for": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ]
+  ],
+  "stream_chat_completion": [
+   [
+    "self",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "request",
+    "POSITIONAL_OR_KEYWORD",
+    false
+   ],
+   [
+    "client",
+    "KEYWORD_ONLY",
+    true
+   ]
+  ]
+ }
+}
