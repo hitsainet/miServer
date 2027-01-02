@@ -1,0 +1,692 @@
+{
+  "$defs": {
+    "CheckpointManifestV1": {
+      "description": "The manifest.json written beside model.safetensors in every saved checkpoint. The trainer writes the fields marked 'Written by the trainer.' (BRD-02 R-02.20); the fields marked 'Written by whichever process writes the checkpoint' are written by miForge by default and by miServer in the section 5.10 hot-update mode (BRD-01 R-01.12); kind and schema_version are constants. This file is the normative field list for both repos; neither BRD restates it. The directory it sits in is a standard Hugging Face model directory - model.safetensors, config.json and the tokenizer's own files at the root - and manifest.json is the only non-standard file in it and is purely additive: a consumer that ignores it still loads the model.",
+      "properties": {
+        "base_model": {
+          "description": "The root model this lineage descends from. For a model created from nothing (BRD-02 R-02.41) it is the architecture config the model came from, and parent is null. Written by whichever process writes the checkpoint — miForge by default, miServer in the section 5.10 mode.",
+          "title": "Base Model",
+          "type": "string"
+        },
+        "created_at": {
+          "description": "RFC 3339 timestamp of the save. Written by whichever process writes the checkpoint — miForge by default, miServer in the section 5.10 mode.",
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "domain": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Written by the trainer. What this run is biasing the model toward, or null when the run has no domain — a general from-scratch pretraining run (BRD-02 R-02.41) biases toward nothing. The field stays REQUIRED so that 'no domain' is asserted explicitly: null is a statement, an absent key is an omission.",
+          "title": "Domain"
+        },
+        "grader_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. Hash of the grader configuration (BRD-02 R-02.10). Null when the run used no grader.",
+          "title": "Grader Hash"
+        },
+        "kind": {
+          "const": "miforge.checkpoint-manifest",
+          "default": "miforge.checkpoint-manifest",
+          "title": "Kind",
+          "type": "string"
+        },
+        "merged_adapter": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/MergedAdapter"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. The adapter baked into these weights, or null when none was. A merged checkpoint has TWO ancestors — the base, carried by 'parent', and the adapter, carried here. Without this field two checkpoints at the same step with the same parent, one merged and one not, would be indistinguishable and lineage would be wrong. See BRD-02 R-02.45.",
+          "title": "Merged Adapter"
+        },
+        "name": {
+          "description": "The fully qualified name. Written by whichever process writes the checkpoint — miForge by default, miServer in the section 5.10 mode. Format: '<base_model>:<run_id>:step-<step>', with step UNPADDED. This is the display and API form: what /v1/models lists (BRD-01 R-01.15) and what a completion reports as its resolved model.",
+          "title": "Name",
+          "type": "string"
+        },
+        "optimizer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/OptimizerIdentity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Written by the trainer. Which optimizer produced this step, and whether its state was carried in or started fresh. Null only when applied_patch or imported_from is present.",
+          "title": "Optimizer"
+        },
+        "parent": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Written by the trainer. The 'name' of the checkpoint this one descends from, or null for a checkpoint saved directly off the base model. This is the edge BRD-01 R-01.16 walks to build lineage.",
+          "title": "Parent"
+        },
+        "retention": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. The out-of-domain score at this step (BRD-02 R-02.17), carrying the floor the run stops at.",
+          "title": "Retention"
+        },
+        "run_id": {
+          "description": "Written by the trainer. Stable for the life of a run; a new run_id is a new branch (BRD-02 R-02.23).",
+          "title": "Run Id",
+          "type": "string"
+        },
+        "schema_version": {
+          "const": "1",
+          "default": "1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "selector_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. Hash of the selector configuration (BRD-02 R-02.10). Null when the run used no selector.",
+          "title": "Selector Hash"
+        },
+        "signal_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "corpus",
+                "self-generation",
+                "preference-pairs",
+                "reward"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Written by the trainer. Which signal source produced the batches for this run (BRD-02 section 5.2). Null only when applied_patch is present (a patch, not a training step, produced the weights) or imported_from is present (an existing base saved as a checkpoint); otherwise one of the four values.",
+          "title": "Signal Source"
+        },
+        "step": {
+          "description": "Written by the trainer. THE CANONICAL STEP NUMBER, as an integer. Every rendered form derives from this one value: the checkpoint directory is 'step-' plus this zero-padded to six digits (step-000500), and 'name' is 'step-' plus this unpadded (step-500). Padding in the path exists so directories sort lexicographically; it is a path convention, not part of the step's identity. Nothing may carry the step as a string of its own.",
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        },
+        "test": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ScoreRecord"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. The in-domain score at this step (BRD-02 R-02.16, R-02.18). Null when no test ran at this step.",
+          "title": "Test"
+        },
+        "weights_sha256": {
+          "description": "Hash of model.safetensors. Written by whichever process writes the checkpoint — miForge by default, miServer in the section 5.10 mode. miForge writes it under BRD-02 R-02.20 in the default path; miServer under BRD-02 section 5.10. where it is only ever written from a clean parameter set (BRD-01 R-01.11). Verified on load (BRD-01 R-01.14).",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Weights Sha256",
+          "type": "string"
+        },
+        "applied_patch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AppliedPatch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. The weight patch applied to the parent to produce these weights, or null when none was (a WSP checkpoint edit, BRD-WSP-001 D3, FR-016.47; or a J-Lens fold, miForge feature 026 FR-026.7). Like merged_adapter it is a second ancestor: 'parent' names the weights the patch was applied to, and this block names the patch. When it is present, signal_source and optimizer may be null, because no training step produced the weights.",
+          "title": "Applied Patch"
+        },
+        "imported_from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ImportedBase"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Written by the trainer. Present only on a checkpoint that SAVES AN EXISTING BASE MODEL as a miForge checkpoint (a local Hugging Face directory or a Hub repo at a revision), so it can be a lineage root, an adapter's exact base and the unmerged base a merge requires (BRD-02 R-02.45). No training step and no patch produced these weights: they are the source's own tensors, re-serialised into one model.safetensors. When it is present, signal_source and optimizer are null, step is 0 and parent is null. Absent or null on every other checkpoint.",
+          "title": "Imported From"
+        }
+      },
+      "required": [
+        "run_id",
+        "step",
+        "domain",
+        "signal_source",
+        "parent",
+        "optimizer",
+        "weights_sha256",
+        "base_model",
+        "created_at",
+        "name"
+      ],
+      "title": "CheckpointManifestV1",
+      "type": "object",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "applied_patch"
+                  ],
+                  "properties": {
+                    "applied_patch": {
+                      "type": "object"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "imported_from"
+                  ],
+                  "properties": {
+                    "imported_from": {
+                      "type": "object"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "optimizer": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "applied_patch"
+                  ],
+                  "properties": {
+                    "applied_patch": {
+                      "type": "object",
+                      "required": [
+                        "provider"
+                      ],
+                      "properties": {
+                        "provider": {
+                          "const": "miforge-fold"
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "imported_from"
+                  ],
+                  "properties": {
+                    "imported_from": {
+                      "type": "object"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "then": {
+            "properties": {
+              "signal_source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "MergedAdapter": {
+      "description": "An adapter merged into a checkpoint's weights (BRD-02 R-02.45). The merge is in-place and irreversible — the adapter's contribution cannot be subtracted back out — which is why this record exists and why R-02.45 refuses a merge unless a checkpoint of the unmerged base survives.",
+      "properties": {
+        "manifest_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hash of the adapter's own manifest, so the exact adapter stays identifiable if its directory moves.",
+          "title": "Manifest Sha256"
+        },
+        "name": {
+          "description": "The adapter's identity, as its own manifest names it.",
+          "title": "Name",
+          "type": "string"
+        },
+        "step": {
+          "description": "Which step of the adapter's run was merged.",
+          "minimum": 0,
+          "title": "Step",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "step",
+        "manifest_sha256"
+      ],
+      "title": "MergedAdapter",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "OptimizerIdentity": {
+      "description": "Which optimizer produced a step, and the provenance of its state.",
+      "properties": {
+        "config_hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Hash of the optimizer hyperparameters (learning rate, warmup, betas, batch size, accumulation).",
+          "title": "Config Hash"
+        },
+        "name": {
+          "description": "For example 'adamw-8bit'.",
+          "title": "Name",
+          "type": "string"
+        },
+        "state": {
+          "description": "'restored' when optimizer state was loaded from trainer-state for the resumed step, 'fresh' when a new optimizer was started on loaded weights. BRD-02 R-02.22 requires this be recorded, because a fresh optimizer on a mid-run checkpoint produces a loss discontinuity that is otherwise unexplained.",
+          "enum": [
+            "restored",
+            "fresh"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "state"
+      ],
+      "title": "OptimizerIdentity",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "ScoreRecord": {
+      "description": "A score against a named evaluation set at one step.",
+      "properties": {
+        "floor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The value the run stops below. Set for retention (BRD-02 R-02.25); normally null for test.",
+          "title": "Floor"
+        },
+        "n": {
+          "description": "How many prompts were scored.",
+          "minimum": 1,
+          "title": "N",
+          "type": "integer"
+        },
+        "score": {
+          "description": "The score, normalised to 0..1.",
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Score",
+          "type": "number"
+        },
+        "set": {
+          "description": "Identifier of the evaluation set that produced this score.",
+          "title": "Set",
+          "type": "string"
+        },
+        "provider": {
+          "description": "Written by the trainer. Which inference provider produced this score (BRD-02 R-02.16, R-02.49): a score is only comparable against another taken the same way. Null when the provider was not recorded.",
+          "title": "Provider",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "set",
+        "score",
+        "n"
+      ],
+      "title": "ScoreRecord",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "AppliedPatch": {
+      "description": "A weight patch applied to a parent checkpoint to produce this one (FR-016.47; feature 026 FR-026.7). The parent is never modified, so rollback is a load of the parent. 'provider' says who wrote it: a WSP provider for a checkpoint edit, 'miforge-fold' for a J-Lens fold.",
+      "properties": {
+        "patch_sha256": {
+          "description": "SHA-256 of the miforge.wsp-patch/v1 document's canonical bytes (the patch digest miServer stamps on responses, FR-016.62).",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Patch Sha256",
+          "type": "string"
+        },
+        "provider": {
+          "description": "The writer: a WSP provider name, or 'miforge-fold'.",
+          "minLength": 1,
+          "title": "Provider",
+          "type": "string"
+        },
+        "provider_version": {
+          "description": "The writer's version.",
+          "minLength": 1,
+          "title": "Provider Version",
+          "type": "string"
+        },
+        "checkpoint_sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[0-9a-f]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The patched model.safetensors' SHA-256 (equals weights_sha256; FR-016.62 names both digests in this block).",
+          "title": "Checkpoint Sha256"
+        },
+        "verdict": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A WSP edit's held-out verdict (FR-016.51); null for a fold, whose proof is its equivalence report.",
+          "title": "Verdict"
+        },
+        "role": {
+          "anyOf": [
+            {
+              "enum": [
+                "fold",
+                "control"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A fold's role: 'fold' for the intervention, 'control' for its folded random-direction control (never published). Null for a WSP edit.",
+          "title": "Role"
+        },
+        "intervention": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/FoldIntervention"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "A fold's intervention (feature 026); null for a WSP edit.",
+          "title": "Intervention"
+        }
+      },
+      "required": [
+        "patch_sha256",
+        "provider",
+        "provider_version"
+      ],
+      "title": "AppliedPatch",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "FoldGate": {
+      "description": "The J-Lens gate the fold rested on, as miWorkbench recorded it when the fold was written.",
+      "properties": {
+        "decision": {
+          "const": "go",
+          "description": "Only an exactly-GO gate folds (D48).",
+          "title": "Decision",
+          "type": "string"
+        },
+        "record_digest": {
+          "description": "SHA-256 of the gate record's canonical bytes.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Record Digest",
+          "type": "string"
+        },
+        "decided_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "When miWorkbench recorded the decision.",
+          "title": "Decided At"
+        }
+      },
+      "required": [
+        "decision",
+        "record_digest",
+        "decided_at"
+      ],
+      "title": "FoldGate",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "FoldIntervention": {
+      "description": "What a J-Lens fold wrote into the weights (feature 026 FR-026.7).",
+      "properties": {
+        "lens_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Lens Sha256",
+          "type": "string",
+          "description": "The lens the intervention was measured with."
+        },
+        "gate": {
+          "$ref": "#/$defs/FoldGate"
+        },
+        "primitive": {
+          "enum": [
+            "projective_ablation",
+            "coordinate_swap"
+          ],
+          "title": "Primitive",
+          "type": "string",
+          "description": "The linear primitive folded."
+        },
+        "directions_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Directions Sha256",
+          "type": "string",
+          "description": "SHA-256 of the unit directions folded (float64 little-endian, in order)."
+        },
+        "layer_scope": {
+          "description": "Where the primitive applied: 'write' (each listed block's writes) or 'stream' (the residual stream from layer 0 through the listed blocks).",
+          "properties": {
+            "kind": {
+              "enum": [
+                "write",
+                "stream"
+              ],
+              "type": "string",
+              "title": "Kind"
+            },
+            "layers": {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array",
+              "title": "Layers"
+            }
+          },
+          "required": [
+            "kind",
+            "layers"
+          ],
+          "title": "Layer Scope",
+          "type": "object",
+          "additionalProperties": false
+        },
+        "intervention_record_id": {
+          "minLength": 1,
+          "title": "Intervention Record Id",
+          "type": "string",
+          "description": "miWorkbench's intervention record (with its control)."
+        },
+        "profile_id": {
+          "minLength": 1,
+          "title": "Profile Id",
+          "type": "string",
+          "description": "The miServer profile folded."
+        },
+        "profile_sha256": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Profile Sha256",
+          "type": "string",
+          "description": "SHA-256 of the profile document as miServer stores it."
+        }
+      },
+      "required": [
+        "lens_sha256",
+        "gate",
+        "primitive",
+        "directions_sha256",
+        "layer_scope",
+        "intervention_record_id",
+        "profile_id",
+        "profile_sha256"
+      ],
+      "title": "FoldIntervention",
+      "type": "object",
+      "additionalProperties": false
+    },
+    "ImportedBase": {
+      "additionalProperties": false,
+      "description": "Where an imported base came from and what its bytes were, so the checkpoint stays identifiable if the source directory later changes or the Hub revision moves. The checkpoint is a COPY: its own weights_sha256 describes its own model.safetensors, and source_weights_sha256 describes the source's weight files as they were read.",
+      "properties": {
+        "source_kind": {
+          "description": "'local_directory' for a Hugging Face directory under a configured model root; 'hub' for a Hugging Face Hub repo at a resolved revision.",
+          "enum": [
+            "local_directory",
+            "hub"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "source": {
+          "description": "The directory path as read, or the Hub repo id.",
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "The resolved Hub commit for a 'hub' source; null for a local directory.",
+          "title": "Revision"
+        },
+        "source_weights_sha256": {
+          "description": "miForge's combined SHA-256 over the source's .safetensors files (the same digest a run records as its starting_weights_sha256), read when the base was imported.",
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Source Weights Sha256",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_kind",
+        "source",
+        "source_weights_sha256"
+      ],
+      "title": "ImportedBase",
+      "type": "object"
+    }
+  },
+  "$ref": "#/$defs/CheckpointManifestV1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hitsai.net/schemas/checkpoint-manifest-v1.json"
+}

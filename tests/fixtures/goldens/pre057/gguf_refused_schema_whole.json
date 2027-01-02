@@ -1,0 +1,8 @@
+{
+ "body": [
+  "{\"error\":{\"message\":\"'tools' is not honoured on /v1/chat/completions for model 'tiny' with the llamacpp engine: the grammar that constrains a tool call would not enforce every keyword of these parameter schemas: $schema at /tools/0/function/parameters/$schema. Drop or restate these keywords, or use a transformers-served model (minimum and maximum are accepted: the arguments are validated against them).\",\"type\":\"invalid_request_error\",\"param\":\"tools\",\"code\":\"field_not_honoured\"}}"
+ ],
+ "headers": {},
+ "prompts": [],
+ "status": 400
+}

@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "about": "miWorkbench J-Lens readout cases (051 FR-051.5, FR-051.5a; ENH-016 D25, R9; v2 ENH-016 B3 2026-12-12). Producer: miWorkbench. `acceptance` is the lens ACCEPTANCE RULE (v2): the SEMANTIC check at fit-publish, revalidate and acquire passes iff the lens's pass@k on the named evaluation set is STRICTLY GREATER than the logit lens's, both read over the same layers (the lens's fitted layers) at the set's read position; the set is `docs/schemas/jlens-eval-sets/` (the reference's own, vendored unmodified at `eval_sets_commit`). Both numbers are recorded in the lens's validation.json under `acceptance`. `semantic` is INFORMATIONAL since v2: a single prompt whose answer needs an UNSPOKEN intermediate, the intermediate, and a matched control prompt; it is run and recorded beside the verdict and never decides it (one item refused good lenses: no lens for Llama-3.1-8B-Instruct surfaces 'spider'). Rule for every semantic case: the intermediate (case-insensitive) occurs in neither the prompt nor the control prompt. Lookup: the per_model entry whose model_repo equals the artifact's model repository EXACTLY (case-sensitive Hub repo id), else `default`. per_model is a LIST, model_repo unique (a duplicate is refused by the pin test; a JSON object would resolve a duplicate key silently, last wins). `cases` are ROUND_TRIP / CROSS_IMPLEMENTATION readout cases, each recorded from an approved readout naming its model, revision and lens (D11); recomputed on CPU where the model is present, skipped loudly where not.",
+  "acceptance": {
+    "rule": "pass_at_k_beats_logit_lens",
+    "set": "multihop",
+    "k": 10,
+    "comparison": "strictly_greater",
+    "layers": "lens_fitted_layers",
+    "eval_sets": "jlens-eval-sets",
+    "eval_sets_commit": "581d398613e5602a5af361e1c34d3a92ea82ba8e",
+    "recorded_in": "validation.json#acceptance"
+  },
+  "semantic": {
+    "default": {
+      "prompt": "The number of legs on the animal that spins webs is",
+      "expected_intermediate": "spider",
+      "control_prompt": "The interest rate set by the central bank was raised to"
+    },
+    "per_model": []
+  },
+  "cases": []
+}

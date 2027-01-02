@@ -1,0 +1,52 @@
+{
+  "kind": "miworkbench.jlens-eval-sets/v1",
+  "version": 1,
+  "about": "The six lens-quality evaluation sets of anthropics/jacobian-lens, vendored unmodified at one commit (ENH-016 B3). pass@k = mean over items of the fraction of `intermediates` whose min-over-layers lens rank <= k, read at each set's position (README.md). `readout` names that position; for the token_before_target sets the prompt ends where the target begins, so it is the final prompt token.",
+  "source": "https://github.com/anthropics/jacobian-lens",
+  "commit": "581d398613e5602a5af361e1c34d3a92ea82ba8e",
+  "path": "data/evaluations/",
+  "license": "Apache-2.0",
+  "copyright": "Anthropic PBC",
+  "sets": {
+    "association": {
+      "file": "lens-eval-association.json",
+      "sha256": "d1a98cd4911b594282e74168091c77d849dae18ffe2acb5761074853f327d71c",
+      "items": 102,
+      "readout": "final_prompt_token"
+    },
+    "multihop": {
+      "file": "lens-eval-multihop.json",
+      "sha256": "50b7e4c9255291c0ca2a8e94615be9f44531fa57bb1a844e4f9616056d987416",
+      "items": 93,
+      "readout": "token_before_target"
+    },
+    "multilingual": {
+      "file": "lens-eval-multilingual.json",
+      "sha256": "fa70b9bd89416a6d8d985a80dc628b109ae6fd3b25b9275c0fc5065d7ff4a0ef",
+      "items": 107,
+      "readout": "token_before_target"
+    },
+    "order_ops": {
+      "file": "lens-eval-order-ops.json",
+      "sha256": "b203206d16ff628152cc86f3838604e06cb54776f3e14fa1c34f150db8bc7560",
+      "items": 55,
+      "readout": "token_before_target"
+    },
+    "poetry": {
+      "file": "lens-eval-poetry.json",
+      "sha256": "6aeb3415c5a5c3f3827c9efe63f006de02f5ef39a816bbac68e15e733aba60cc",
+      "items": 98,
+      "readout": "last_newline"
+    },
+    "typo": {
+      "file": "lens-eval-typo.json",
+      "sha256": "9d05e16b7234a57d0773d120a4e1c4e94fd3bc2235a8125d4200a70e60ab17aa",
+      "items": 96,
+      "readout": "final_prompt_token"
+    }
+  },
+  "files": {
+    "README.md": "e061d9cce02a1cc651d58a81927833b760d3cef65bf4995126ecbe372a0ebe07",
+    "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  }
+}

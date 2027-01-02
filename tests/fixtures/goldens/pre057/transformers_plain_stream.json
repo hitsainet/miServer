@@ -1,0 +1,44 @@
+{
+ "body": [
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"I\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"t\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"i\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"s\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" \"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"s\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"u\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"n\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"n\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"y\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\".\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":114,\"completion_tokens\":13,\"total_tokens\":127}}",
+  "",
+  "data: {\"id\": \"chatcmpl-ID\", \"object\": \"chat.completion.chunk\", \"created\":0, \"model\": \"tiny\", \"choices\": [], \"millm_steering\": \"none\", \"millm_model\": \"\\\"tiny\\\";origin=model;commits=0\"}",
+  "",
+  "data: [DONE]",
+  "",
+  ""
+ ],
+ "headers": {
+  "x-millm-backend": "serial"
+ },
+ "prompts": [
+  "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nScale weight by 2<|im_end|>\n<|im_start|>assistant\n"
+ ],
+ "status": 200
+}

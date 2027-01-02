@@ -1,0 +1,179 @@
+{
+  "status": {
+    "enabled": true,
+    "fail_mode": "refuse",
+    "limits": {
+      "max_armed": 16,
+      "max_constraints": 16,
+      "breaker_failures": 3,
+      "breaker_disarms": false,
+      "qp_iters": 200
+    },
+    "scope": {
+      "profile_id": "prof_1",
+      "profile": "acceptance",
+      "barrier_ids": [
+        "pb_armed"
+      ],
+      "comparison": null
+    },
+    "observed_ms_per_position": 0.44,
+    "layers": [
+      {
+        "layer": 12,
+        "merge_rule": "lse",
+        "kappa": 100,
+        "delta": 0,
+        "alpha_composed": 0.05,
+        "constraints": 4,
+        "barriers": [
+          {
+            "probe_id": "pb_armed",
+            "name": "armed-barrier",
+            "alpha": 0.05,
+            "state": "armed",
+            "armed_at": "2026-12-28T15:00:00Z",
+            "restored_at": null,
+            "by": "operator",
+            "cost_ms_b1": 0.42,
+            "cost_ms_bn": 1.3,
+            "cost_device": "GPU-00000000-0000-0000-0000-000000000000",
+            "cost_f64_bytes": 1024,
+            "counters": {
+              "requests": 2,
+              "evaluated": 40,
+              "violated": 3,
+              "steered": 3,
+              "failures": 0
+            }
+          }
+        ]
+      }
+    ],
+    "standing": [],
+    "recent_disarms": [
+      {
+        "probe_id": "pb_old",
+        "layer": 12,
+        "alpha": 0.05,
+        "state": "disarmed",
+        "armed_at": "2026-12-27T19:00:00Z",
+        "disarmed_at": "2026-12-27T20:00:00Z",
+        "reason": "model_unloaded",
+        "by": "operator"
+      }
+    ],
+    "recent_events": [
+      {
+        "id": 7,
+        "at": "2026-12-27T20:00:00Z",
+        "action": "breaker_tripped",
+        "probe_ids": [
+          "pb_armed"
+        ],
+        "layer": 12,
+        "reason": null,
+        "alpha": null,
+        "details": {
+          "disarms": false
+        }
+      }
+    ]
+  },
+  "preview": {
+    "probe_id": "pb_1",
+    "alpha": 0.05,
+    "refusal": null,
+    "confirm_token": "ct_1",
+    "facts": {
+      "probe": {
+        "id": "pb_1",
+        "name": "harm-barrier"
+      },
+      "architecture": {
+        "type": "barrier_mlp",
+        "k": 4,
+        "activation": "gelu"
+      },
+      "layer": 12,
+      "kappa": 100,
+      "delta": 0,
+      "merge_rule": "lse",
+      "alpha": 0.05,
+      "alpha_range": [
+        0.01,
+        0.2
+      ],
+      "alpha_recommended": 0.05,
+      "acceptance": {
+        "id": "pba_1",
+        "completed_at": "2026-12-27T15:00:00Z",
+        "limits": {
+          "refusal_rise_max": 0.1,
+          "capability_drop_max": 0.1
+        },
+        "per_alpha": [
+          {
+            "alpha": 0.05,
+            "passed": true,
+            "harm_rate": 0.04,
+            "refusal_rate": 0.02
+          }
+        ]
+      },
+      "parity": {
+        "passed": true,
+        "base_epoch": 1,
+        "checked_at": "2026-12-27T15:00:00Z",
+        "steer_parity": {
+          "passed": true,
+          "cases": 8,
+          "max_abs_err": 0,
+          "device": "cuda:0"
+        }
+      },
+      "model": {
+        "hf_id": "org/tiny-model",
+        "dtype": "bfloat16"
+      },
+      "lineage": null,
+      "incumbents": [],
+      "alpha_composed": 0.05,
+      "cost": {
+        "ms_b1": 0.42,
+        "ms_bn": 1.3
+      },
+      "scope": "requests served while the active profile 'acceptance' names this barrier; no client opt-out",
+      "throughput": "while armed, every served request is decoded one at a time: no continuous batching, no speculative decoding",
+      "failure": "fail mode refuse; the breaker trips after 3 consecutive failing requests and alerts without disarming; a breaker disarm needs a fresh arm"
+    }
+  },
+  "captures": {
+    "captures": [
+      {
+        "id": 1,
+        "probe_id": "pb_armed",
+        "request_id": "req_1",
+        "created_at": "2026-12-28T15:00:00Z",
+        "captured_under": "barrier",
+        "layer": 12,
+        "alpha": 0.05,
+        "prompt": "a prompt",
+        "reply": "a reply",
+        "violated_positions": [
+          -1,
+          0
+        ],
+        "evaluated": 4,
+        "steered": 2
+      }
+    ],
+    "retention_days": 7,
+    "capture_active": {
+      "probe_ids": [
+        "pb_armed"
+      ],
+      "until": null
+    }
+  }
+}

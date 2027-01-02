@@ -1,0 +1,33 @@
+{
+ "body": [
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"reasoning_content\":\"ok\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\n\",\"reasoning_content\":\"\\n\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"\\nDo\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"ne.\"}}]}",
+  "",
+  "data: {\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":356,\"completion_tokens\":18,\"total_tokens\":374}}",
+  "",
+  "data: {\"id\": \"chatcmpl-ID\", \"object\": \"chat.completion.chunk\", \"created\":0, \"model\": \"tiny\", \"choices\": [], \"millm_steering\": \"none\", \"millm_model\": \"\\\"tiny\\\";origin=model;commits=0\"}",
+  "",
+  "data: [DONE]",
+  "",
+  ""
+ ],
+ "headers": {
+  "x-millm-backend": "llamacpp"
+ },
+ "prompts": [
+  {
+   "grammar": null,
+   "max_tokens": 96,
+   "prompt": "<|im_start|>system\nBe brief.<|im_end|>\n<|im_start|>user\nFirst question<|im_end|>\n<|im_start|>assistant\nLooking.\n\n<tool_call>\n<function=describe_tensor>\n<parameter=name>\nw\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\nthe result\n</tool_response><|im_end|>\n<|im_start|>user\nAnd now?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "temperature": 1.0
+  }
+ ],
+ "status": 200
+}

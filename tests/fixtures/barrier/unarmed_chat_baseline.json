@@ -1,0 +1,9 @@
+{
+ "body": "{\"id\":\"ID\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"w27 w15 w2\",\"reasoning_content\":null},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":5,\"completion_tokens\":3,\"total_tokens\":8},\"system_fingerprint\":\"millm:tiny@abc123:float32/FP16:transformers\"}",
+ "headers": {
+  "content-type": "application/json",
+  "x-millm-model": "\"tiny\";origin=model;commits=0",
+  "x-millm-steering": "none"
+ },
+ "stream": "data: {\"id\":\"ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"role\":\"assistant\"}}]}\n\ndata: {\"id\":\"ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\"w27\"}}]}\n\ndata: {\"id\":\"ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" w15\"}}]}\n\ndata: {\"id\":\"ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{\"content\":\" w2\"}}]}\n\ndata: {\"id\":\"ID\",\"object\":\"chat.completion.chunk\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"delta\":{},\"finish_reason\":\"length\"}],\"usage\":{\"prompt_tokens\":5,\"completion_tokens\":3,\"total_tokens\":8}}\n\ndata: {\"id\": \"ID\", \"object\": \"chat.completion.chunk\", \"created\":0, \"model\": \"tiny\", \"choices\": [], \"millm_steering\": \"none\", \"millm_model\": \"\\\"tiny\\\";origin=model;commits=0\"}\n\ndata: [DONE]\n\n"
+}

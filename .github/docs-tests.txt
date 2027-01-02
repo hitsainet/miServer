@@ -1,0 +1,22 @@
+# Tests that read the private 0xcc/ document chain. Docs Tests (.github/workflows/docs-tests.yml) runs them
+# whenever 0xcc/ changes, because the test workflows skip a 0xcc/-only push (operator 2026-12-27).
+# Paths are relative to the repository root. tests/unit/deploy/test_docs_tests_list.py derives this set from the test tree and
+# fails when a reader is missing here or a listed file no longer reads 0xcc/.
+tests/unit/api/test_probe_route_surface.py
+tests/unit/deploy/test_ci_covers_guard_inputs.py
+tests/unit/deploy/test_docs_tests_list.py
+tests/unit/deploy/test_mirror_keeps_legacy_file.py
+tests/unit/deploy/test_repository_names.py
+tests/unit/hardware/test_otel_acceptance_harness.py
+tests/unit/legacy/test_frozen_identifiers.py
+tests/unit/test_dependency_lock.py
+tests/unit/test_history_stays.py
+tests/unit/test_jlens_recipe_tools_are_live.py
+tests/unit/test_mcp_tool_paths_are_real.py
+tests/unit/test_no_wsp_library.py
+tests/unit/test_private_ci_trust.py
+tests/unit/test_recalibration_doctrine_is_consistent.py
+tests/unit/test_torch_pin.py
+tests/unit/test_ui_mcp_parity.py
+tests/unit/test_ui_mcp_parity_miforge.py
+tests/unit/test_ui_mcp_parity_relays.py

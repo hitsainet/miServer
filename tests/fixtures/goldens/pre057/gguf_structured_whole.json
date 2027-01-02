@@ -1,0 +1,21 @@
+{
+ "body": [
+  "{\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"{\\\"a\\\": \\\"b\\\"}\",\"reasoning_content\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":86,\"completion_tokens\":10,\"total_tokens\":96,\"completion_tokens_details\":{\"reasoning_tokens\":0}},\"system_fingerprint\":\"millm:tiny@abc123:float32/FP16:llamacpp\"}"
+ ],
+ "headers": {
+  "x-millm-backend": "llamacpp",
+  "x-millm-batch": "1",
+  "x-millm-constrained": "json_schema;name=\"answer\"",
+  "x-millm-model": "\"tiny\";origin=model;commits=0",
+  "x-millm-steering": "none"
+ },
+ "prompts": [
+  {
+   "grammar": "root ::= json-object\nspace ::= \" \"?\nchar ::= [^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F] [0-9a-fA-F])",
+   "max_tokens": 96,
+   "prompt": "<|im_start|>user\nScale weight by 2<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "temperature": 1.0
+  }
+ ],
+ "status": 200
+}

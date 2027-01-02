@@ -1,0 +1,16 @@
+{
+ "body": [
+  "{\"id\":\"chatcmpl-ID\",\"object\":\"chat.completion\",\"created\":0,\"model\":\"tiny\",\"choices\":[{\"index\":0,\"message\":{\"role\":\"assistant\",\"content\":\"It is sunny.\",\"reasoning_content\":null},\"finish_reason\":\"stop\"}],\"usage\":{\"prompt_tokens\":114,\"completion_tokens\":13,\"total_tokens\":127},\"system_fingerprint\":\"millm:tiny@abc123:float32/FP16:transformers\"}"
+ ],
+ "headers": {
+  "x-millm-backend": "serial",
+  "x-millm-batch": "1",
+  "x-millm-ignored-fields": "\"top_k\", \"store\", \"metadata\"",
+  "x-millm-model": "\"tiny\";origin=model;commits=0",
+  "x-millm-steering": "none"
+ },
+ "prompts": [
+  "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\nScale weight by 2<|im_end|>\n<|im_start|>assistant\n"
+ ],
+ "status": 200
+}

@@ -1,0 +1,8 @@
+{
+ "body": [
+  "{\"error\":{\"message\":\"Invalid value for 'response_format': response_format with stream=true is not supported in this release\",\"type\":\"invalid_request_error\",\"param\":\"response_format\",\"code\":\"invalid_parameter\"}}"
+ ],
+ "headers": {},
+ "prompts": [],
+ "status": 400
+}

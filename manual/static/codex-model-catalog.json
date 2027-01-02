@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "slug": "REPLACE-WITH-LOADED-MODEL-NAME",
+      "display_name": "The model loaded in miServer",
+      "base_instructions": "You are a coding agent. You work in the user's project, on the user's computer, through the tools you are given. Read a file before you change it. Change files with shell commands, and keep each change as small as the task allows. After a change, run the project's own tests or the command the user named, and read the result. Do not say that something works unless you ran it. When the task is done, say briefly what you changed and what you ran.",
+      "supported_reasoning_levels": [],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 0,
+      "support_verbosity": false,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 10000
+      },
+      "experimental_supported_tools": [],
+      "input_modalities": [
+        "text"
+      ],
+      "context_window": 0
+    }
+  ]
+}

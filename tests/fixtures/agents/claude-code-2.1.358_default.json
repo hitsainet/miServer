@@ -1,0 +1,1073 @@
+[
+ {
+  "path": "/v1/messages?beta=true",
+  "anthropic-version": "2023-06-01",
+  "anthropic-beta": [
+   "claude-code-20250219",
+   "interleaved-thinking-2025-05-14",
+   "context-management-2025-06-27",
+   "mid-conversation-tool-changes-2026-07-01",
+   "thinking-token-count-2026-05-13",
+   "advanced-tool-use-2025-11-20",
+   "effort-2025-11-24"
+  ],
+  "body": {
+   "model": "text:11",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "text:576"
+      },
+      {
+       "type": "text",
+       "text": "text:8"
+      }
+     ]
+    },
+    {
+     "role": "system",
+     "content": [
+      {
+       "type": "text",
+       "text": "text:9450",
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    }
+   ],
+   "system": [
+    {
+     "type": "text",
+     "text": "text:74"
+    },
+    {
+     "type": "text",
+     "text": "text:62",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    {
+     "type": "text",
+     "text": "text:6763",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "description": "text:3225",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "description": {
+        "description": "text:42",
+        "type": "string"
+       },
+       "prompt": {
+        "description": "text:33",
+        "type": "string"
+       },
+       "subagent_type": {
+        "description": "text:50",
+        "type": "string"
+       },
+       "model": {
+        "description": "text:480",
+        "type": "string",
+        "enum": [
+         "sonnet",
+         "opus",
+         "haiku",
+         "fable"
+        ]
+       },
+       "effort": {
+        "description": "text:341",
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "run_in_background": {
+        "description": "text:286",
+        "type": "boolean"
+       },
+       "isolation": {
+        "description": "text:221",
+        "type": "string",
+        "enum": [
+         "worktree",
+         "remote"
+        ]
+       }
+      },
+      "required": [
+       "description",
+       "prompt"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Bash",
+     "description": "text:2119",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "command": {
+        "description": "text:22",
+        "type": "string"
+       },
+       "timeout": {
+        "description": "text:70",
+        "type": "number"
+       },
+       "description": {
+        "description": "text:926",
+        "type": "string"
+       },
+       "run_in_background": {
+        "description": "text:289",
+        "type": "boolean"
+       },
+       "dangerouslyDisableSandbox": {
+        "description": "text:90",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "command"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Edit",
+     "description": "text:360",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:39",
+        "type": "string"
+       },
+       "old_string": {
+        "description": "text:19",
+        "type": "string"
+       },
+       "new_string": {
+        "description": "text:63",
+        "type": "string"
+       },
+       "replace_all": {
+        "description": "text:53",
+        "default": null,
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "file_path",
+       "old_string",
+       "new_string"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ListAgents",
+     "description": "text:1433",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "channel": {
+        "description": "text:41",
+        "type": "string",
+        "maxLength": 256
+       },
+       "q": {
+        "description": "text:41",
+        "type": "string",
+        "maxLength": 256
+       },
+       "cursor": {
+        "description": "text:96",
+        "type": "string",
+        "maxLength": 256
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Read",
+     "description": "text:905",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:37",
+        "type": "string"
+       },
+       "offset": {
+        "description": "text:92",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "limit": {
+        "description": "text:83",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "pages": {
+        "description": "text:113",
+        "type": "string"
+       },
+       "allow_large": {
+        "description": "text:281",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "file_path"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ReportFindings",
+     "description": "text:574",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "level": {
+        "description": "text:30",
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "findings": {
+        "description": "text:60",
+        "maxItems": 32,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "file": {
+           "description": "text:48",
+           "type": "string"
+          },
+          "line": {
+           "description": "text:37",
+           "type": "integer",
+           "minimum": -9007199254740991,
+           "maximum": 9007199254740991
+          },
+          "summary": {
+           "description": "text:23",
+           "type": "string"
+          },
+          "short_summary": {
+           "description": "text:96",
+           "type": "string",
+           "maxLength": 60
+          },
+          "failure_scenario": {
+           "description": "text:42",
+           "type": "string"
+          },
+          "category": {
+           "description": "text:110",
+           "type": "string",
+           "maxLength": 40
+          },
+          "severity": {
+           "description": "text:166",
+           "type": "string",
+           "enum": [
+            "important",
+            "pre_existing",
+            "nit"
+           ]
+          },
+          "branch": {
+           "description": "text:48",
+           "type": "string"
+          },
+          "verdict": {
+           "description": "text:57",
+           "type": "string",
+           "enum": [
+            "CONFIRMED",
+            "PLAUSIBLE"
+           ]
+          },
+          "outcome": {
+           "description": "text:78",
+           "type": "string",
+           "enum": [
+            "fixed",
+            "skipped",
+            "no_change_needed"
+           ]
+          }
+         },
+         "required": [
+          "file",
+          "summary",
+          "failure_scenario"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "findings"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ScheduleWakeup",
+     "description": "text:3396",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "delaySeconds": {
+        "description": "text:98",
+        "type": "number"
+       },
+       "reason": {
+        "description": "text:136",
+        "type": "string"
+       },
+       "prompt": {
+        "description": "text:137",
+        "type": "string"
+       },
+       "stop": {
+        "description": "text:154",
+        "type": "boolean"
+       },
+       "noop": {
+        "description": "text:307",
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Skill",
+     "description": "text:1417",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "skill": {
+        "description": "text:71",
+        "type": "string"
+       },
+       "args": {
+        "description": "text:32",
+        "type": "string"
+       }
+      },
+      "required": [
+       "skill"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ToolSearch",
+     "description": "text:952",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "query": {
+        "description": "text:99",
+        "type": "string"
+       },
+       "max_results": {
+        "description": "text:48",
+        "default": null,
+        "type": "number"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Workflow",
+     "description": "text:3554",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "script": {
+        "description": "text:207",
+        "type": "string",
+        "maxLength": 524288
+       },
+       "name": {
+        "description": "text:105",
+        "type": "string"
+       },
+       "description": {
+        "description": "text:68",
+        "type": "string"
+       },
+       "title": {
+        "description": "text:62",
+        "type": "string"
+       },
+       "args": {
+        "description": "text:280"
+       },
+       "scriptPath": {
+        "description": "text:329",
+        "type": "string"
+       },
+       "resumeFromRunId": {
+        "description": "text:568",
+        "type": "string",
+        "pattern": "^wf_[a-z0-9-]{6,}$"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "DeferredToolPlaceholder",
+     "description": "text:83",
+     "input_schema": {
+      "type": "object",
+      "properties": {}
+     },
+     "defer_loading": true
+    },
+    {
+     "name": "Write",
+     "description": "text:240",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:71",
+        "type": "string"
+       },
+       "content": {
+        "description": "text:32",
+        "type": "string"
+       }
+      },
+      "required": [
+       "file_path",
+       "content"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "metadata": {
+    "user_id": "text:176"
+   },
+   "max_tokens": 32000,
+   "thinking": {
+    "type": "adaptive",
+    "display": "omitted"
+   },
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true
+  }
+ },
+ {
+  "path": "/v1/messages?beta=true",
+  "anthropic-version": "2023-06-01",
+  "anthropic-beta": [
+   "claude-code-20250219",
+   "interleaved-thinking-2025-05-14",
+   "context-management-2025-06-27",
+   "mid-conversation-tool-changes-2026-07-01",
+   "thinking-token-count-2026-05-13",
+   "advanced-tool-use-2025-11-20",
+   "effort-2025-11-24"
+  ],
+  "body": {
+   "model": "text:11",
+   "messages": [
+    {
+     "role": "user",
+     "content": [
+      {
+       "type": "text",
+       "text": "text:576"
+      },
+      {
+       "type": "text",
+       "text": "text:8"
+      }
+     ]
+    },
+    {
+     "role": "system",
+     "content": "text:9450"
+    },
+    {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "thinking",
+       "thinking": "text:2",
+       "signature": "text:0"
+      },
+      {
+       "type": "tool_use",
+       "id": "id_1",
+       "name": "Bash",
+       "input": {
+        "command": "echo hi",
+        "description": "say hi"
+       }
+      }
+     ]
+    },
+    {
+     "role": "user",
+     "content": [
+      {
+       "tool_use_id": "id_1",
+       "type": "tool_result",
+       "content": "text:2",
+       "is_error": false,
+       "cache_control": {
+        "type": "ephemeral"
+       }
+      }
+     ]
+    }
+   ],
+   "system": [
+    {
+     "type": "text",
+     "text": "text:74"
+    },
+    {
+     "type": "text",
+     "text": "text:62",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    },
+    {
+     "type": "text",
+     "text": "text:6763",
+     "cache_control": {
+      "type": "ephemeral"
+     }
+    }
+   ],
+   "tools": [
+    {
+     "name": "Agent",
+     "description": "text:3225",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "description": {
+        "description": "text:42",
+        "type": "string"
+       },
+       "prompt": {
+        "description": "text:33",
+        "type": "string"
+       },
+       "subagent_type": {
+        "description": "text:50",
+        "type": "string"
+       },
+       "model": {
+        "description": "text:480",
+        "type": "string",
+        "enum": [
+         "sonnet",
+         "opus",
+         "haiku",
+         "fable"
+        ]
+       },
+       "effort": {
+        "description": "text:341",
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "run_in_background": {
+        "description": "text:286",
+        "type": "boolean"
+       },
+       "isolation": {
+        "description": "text:221",
+        "type": "string",
+        "enum": [
+         "worktree",
+         "remote"
+        ]
+       }
+      },
+      "required": [
+       "description",
+       "prompt"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Bash",
+     "description": "text:2119",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "command": {
+        "description": "text:22",
+        "type": "string"
+       },
+       "timeout": {
+        "description": "text:70",
+        "type": "number"
+       },
+       "description": {
+        "description": "text:926",
+        "type": "string"
+       },
+       "run_in_background": {
+        "description": "text:289",
+        "type": "boolean"
+       },
+       "dangerouslyDisableSandbox": {
+        "description": "text:90",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "command"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Edit",
+     "description": "text:360",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:39",
+        "type": "string"
+       },
+       "old_string": {
+        "description": "text:19",
+        "type": "string"
+       },
+       "new_string": {
+        "description": "text:63",
+        "type": "string"
+       },
+       "replace_all": {
+        "description": "text:53",
+        "default": null,
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "file_path",
+       "old_string",
+       "new_string"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ListAgents",
+     "description": "text:1433",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "channel": {
+        "description": "text:41",
+        "type": "string",
+        "maxLength": 256
+       },
+       "q": {
+        "description": "text:41",
+        "type": "string",
+        "maxLength": 256
+       },
+       "cursor": {
+        "description": "text:96",
+        "type": "string",
+        "maxLength": 256
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Read",
+     "description": "text:905",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:37",
+        "type": "string"
+       },
+       "offset": {
+        "description": "text:92",
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       },
+       "limit": {
+        "description": "text:83",
+        "type": "integer",
+        "exclusiveMinimum": 0,
+        "maximum": 9007199254740991
+       },
+       "pages": {
+        "description": "text:113",
+        "type": "string"
+       },
+       "allow_large": {
+        "description": "text:281",
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "file_path"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ReportFindings",
+     "description": "text:574",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "level": {
+        "description": "text:30",
+        "type": "string",
+        "enum": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "findings": {
+        "description": "text:60",
+        "maxItems": 32,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "file": {
+           "description": "text:48",
+           "type": "string"
+          },
+          "line": {
+           "description": "text:37",
+           "type": "integer",
+           "minimum": -9007199254740991,
+           "maximum": 9007199254740991
+          },
+          "summary": {
+           "description": "text:23",
+           "type": "string"
+          },
+          "short_summary": {
+           "description": "text:96",
+           "type": "string",
+           "maxLength": 60
+          },
+          "failure_scenario": {
+           "description": "text:42",
+           "type": "string"
+          },
+          "category": {
+           "description": "text:110",
+           "type": "string",
+           "maxLength": 40
+          },
+          "severity": {
+           "description": "text:166",
+           "type": "string",
+           "enum": [
+            "important",
+            "pre_existing",
+            "nit"
+           ]
+          },
+          "branch": {
+           "description": "text:48",
+           "type": "string"
+          },
+          "verdict": {
+           "description": "text:57",
+           "type": "string",
+           "enum": [
+            "CONFIRMED",
+            "PLAUSIBLE"
+           ]
+          },
+          "outcome": {
+           "description": "text:78",
+           "type": "string",
+           "enum": [
+            "fixed",
+            "skipped",
+            "no_change_needed"
+           ]
+          }
+         },
+         "required": [
+          "file",
+          "summary",
+          "failure_scenario"
+         ],
+         "additionalProperties": false
+        }
+       }
+      },
+      "required": [
+       "findings"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ScheduleWakeup",
+     "description": "text:3396",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "delaySeconds": {
+        "description": "text:98",
+        "type": "number"
+       },
+       "reason": {
+        "description": "text:136",
+        "type": "string"
+       },
+       "prompt": {
+        "description": "text:137",
+        "type": "string"
+       },
+       "stop": {
+        "description": "text:154",
+        "type": "boolean"
+       },
+       "noop": {
+        "description": "text:307",
+        "type": "boolean"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Skill",
+     "description": "text:1417",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "skill": {
+        "description": "text:71",
+        "type": "string"
+       },
+       "args": {
+        "description": "text:32",
+        "type": "string"
+       }
+      },
+      "required": [
+       "skill"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "ToolSearch",
+     "description": "text:952",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "query": {
+        "description": "text:99",
+        "type": "string"
+       },
+       "max_results": {
+        "description": "text:48",
+        "default": null,
+        "type": "number"
+       }
+      },
+      "required": [
+       "query"
+      ],
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "Workflow",
+     "description": "text:3554",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "script": {
+        "description": "text:207",
+        "type": "string",
+        "maxLength": 524288
+       },
+       "name": {
+        "description": "text:105",
+        "type": "string"
+       },
+       "description": {
+        "description": "text:68",
+        "type": "string"
+       },
+       "title": {
+        "description": "text:62",
+        "type": "string"
+       },
+       "args": {
+        "description": "text:280"
+       },
+       "scriptPath": {
+        "description": "text:329",
+        "type": "string"
+       },
+       "resumeFromRunId": {
+        "description": "text:568",
+        "type": "string",
+        "pattern": "^wf_[a-z0-9-]{6,}$"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "name": "DeferredToolPlaceholder",
+     "description": "text:83",
+     "input_schema": {
+      "type": "object",
+      "properties": {}
+     },
+     "defer_loading": true
+    },
+    {
+     "name": "Write",
+     "description": "text:240",
+     "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+       "file_path": {
+        "description": "text:71",
+        "type": "string"
+       },
+       "content": {
+        "description": "text:32",
+        "type": "string"
+       }
+      },
+      "required": [
+       "file_path",
+       "content"
+      ],
+      "additionalProperties": false
+     }
+    }
+   ],
+   "metadata": {
+    "user_id": "text:176"
+   },
+   "max_tokens": 32000,
+   "thinking": {
+    "type": "adaptive",
+    "display": "omitted"
+   },
+   "context_management": {
+    "edits": [
+     {
+      "type": "clear_thinking_20251015",
+      "keep": "all"
+     }
+    ]
+   },
+   "output_config": {
+    "effort": "high"
+   },
+   "stream": true
+  }
+ }
+]
